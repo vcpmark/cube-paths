@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An offline, interactive 3×3 cube classroom. Learn piece relationships, movement circles and goal-directed solving without memorizing move notation.">
+<title>Cube Paths · See the move. Understand the cube.</title>
+<style>
+:root{--paper:#f3f3ed;--card:#fffefa;--ink:#213e40;--muted:#697875;--line:#dde3da;--accent:#176c59;--accent2:#e6f0e6;--amber:#bc6f38;--shadow:0 5px 18px #203d3906;--dark:#173d39}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}button,input,select{font:inherit}button{color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:9px 13px;font-weight:600;transition:background .15s,transform .15s,border-color .15s}button:hover:not(:disabled){background:#edf2eb;border-color:#b8cabf}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px solid #b67529;outline-offset:3px}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover:not(:disabled){background:#0e5948}button.quiet{background:transparent;border-color:transparent}button.small{padding:5px 9px;font-size:11px}button.active{background:var(--accent2);border-color:#97b9a6;color:#155840}.hidden{display:none!important}.muted{color:var(--muted)}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:#fbfcf6;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:.4px}.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}.app{max-width:1550px;margin:0 auto;padding:0 32px 28px}.brandbar{display:flex;justify-content:space-between;align-items:center;padding:21px 0;border-bottom:1px solid var(--line);gap:15px}.brand{display:flex;gap:11px;align-items:center;font-weight:850;font-size:17px;letter-spacing:-.6px}.brand svg{width:29px;height:29px}.brand span{font-weight:400;color:#93a498}.brandmeta{display:flex;gap:14px;align-items:center;font-size:11px;color:var(--muted)}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 0 22px}.hero h1{font-size:37px;line-height:1.12;letter-spacing:-1.5px;font-weight:650;margin:0 0 9px}.hero p{margin:0;color:var(--muted);font-size:13px;max-width:680px}.hero .intro-note{border-left:1px solid #cdd7ca;padding-left:22px;width:205px;flex-shrink:0;font-size:12px;line-height:1.7}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}.mode-tabs{display:flex;gap:3px;background:#e6eae2;padding:4px;border-radius:11px}.mode-tabs button{border:0;background:transparent;padding:9px 18px;font-size:12px;border-radius:8px}.mode-tabs button.active{background:var(--card);box-shadow:0 2px 6px #2942360d;color:var(--ink)}.toolbar-actions{display:flex;gap:7px;align-items:center}.toolbar-actions button{font-size:11px;padding:8px 11px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:17px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.sidebar{overflow:hidden}.sidebar-head{padding:21px 20px 18px;border-bottom:1px solid var(--line)}.sidebar h2{font-size:23px;line-height:1.18;letter-spacing:-.6px;margin:10px 0}.sidebar p{font-size:12px;line-height:1.7;margin:10px 0}.lesson-navigation{padding:10px}.lesson-btn{display:flex;align-items:center;gap:11px;border:0;background:transparent;text-align:left;width:100%;padding:9px 10px;font-size:11px;line-height:1.35;margin:1px 0}.lesson-btn .num{color:#7c8b82;font-size:10px;font-weight:600;min-width:18px}.lesson-btn.active .num{color:var(--accent)}.lesson-btn .check{margin-left:auto;color:var(--accent)}.sidebar-foot{padding:15px 20px;background:#f7f8f1;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}.sidebar-foot strong{display:block;color:var(--ink);margin-bottom:3px}.lesson-action{width:100%;margin-top:5px}.workspace{min-width:0}.visuals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}.visual-card{overflow:hidden;min-width:0}.card-heading{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 20px 0;gap:8px}.card-heading .eyebrow{color:var(--muted);font-size:9px;letter-spacing:1.5px}.card-heading h3{font-size:17px;letter-spacing:-.35px;margin:5px 0 0;font-weight:650}.card-heading p{font-size:10px;margin:5px 0;color:var(--muted)}.icon-button{padding:5px 9px;font-size:13px;background:transparent}.cube-stage{position:relative;background:radial-gradient(ellipse at 50% 50%,#eff3e9 0%,#fffefa 66%)}#cubeSvg{width:100%;height:332px;display:block;touch-action:none;cursor:grab;overflow:visible}#cubeSvg:active{cursor:grabbing}#cubeSvg .sticker{cursor:pointer}.canvas-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;pointer-events:none;color:#7c8882;font-size:10px}.view-controls{padding:10px 14px 13px;border-top:1px solid #edf0e7;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}.camera-pills{display:flex;gap:3px}.toggle{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);cursor:pointer}.toggle input{accent-color:var(--accent);width:13px;height:13px;margin:0}.net-stage{height:332px;display:flex;justify-content:center;align-items:center;padding:0 8px}#netSvg{width:100%;height:100%;display:block}#netSvg .tile{cursor:pointer}.net-key{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 15px 14px;border-top:1px solid #edf0e7;font-size:9px;color:var(--muted);min-height:52px}.key-symbol{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:4px;border:2px solid var(--ink);border-radius:50%}.key-symbol.home{border-radius:2px;border-style:dashed;border-color:#337f6b}.key-symbol.next{border:0;font-size:14px;line-height:8px;color:#b56a32;width:12px}.move-dock{margin-top:17px;padding:15px 18px}.dock-top{display:flex;gap:15px;justify-content:space-between;align-items:center}.move-label{display:flex;align-items:center;gap:12px}.turn-symbol{width:45px;height:45px;border-radius:12px;background:var(--accent2);display:grid;place-items:center;color:var(--accent);font-size:29px;flex-shrink:0}.move-label h3{font-size:15px;line-height:1.4;margin:2px 0}.move-label p{margin:0;font-size:10px;color:var(--muted)}.dock-actions{display:flex;gap:6px;flex-shrink:0}.dock-actions button{font-size:11px;padding:9px 11px}.dock-bottom{margin-top:14px;padding-top:13px;border-top:1px solid #e7ece3;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.face-picker{display:flex;gap:4px;flex-wrap:wrap}.face-button{display:flex;align-items:center;gap:5px;font-size:10px;padding:6px 8px}.swatch{display:inline-block;width:11px;height:11px;border:1px solid #0002;border-radius:3px;flex-shrink:0}.directions{display:flex;gap:3px}.directions button{font-size:13px;padding:4px 10px}.sequence-bar{padding-top:12px;margin-top:12px;border-top:1px solid #e7ece3;display:flex;justify-content:space-between;align-items:center;gap:8px}.sequence-info{font-size:10px;color:var(--muted);flex:1}.sequence-info strong{color:var(--ink)}.mini-progress{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap}.mini-progress span{width:17px;height:3px;background:#dde5dc;border-radius:5px}.mini-progress .done{background:var(--accent)}.mini-progress .now{background:#c78a50}.insight-row{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:17px}.insight-card{padding:17px 19px}.insight-card h3{font-size:15px;letter-spacing:-.2px;margin:4px 0}.insight-card p{color:var(--muted);font-size:11px;line-height:1.6;margin:6px 0}.orbit-head{display:flex;justify-content:space-between;align-items:center}.mini-tabs{display:flex;gap:3px}.mini-tabs button{font-size:9px;padding:4px 8px}#orbitSvg{display:block;width:100%;height:178px}.orbit-note{border-top:1px solid var(--line);padding-top:9px!important;font-size:10px!important}.piece-title{display:flex;gap:8px;align-items:center}.piece-swatches{display:flex;gap:4px;margin-top:12px}.piece-swatches span{display:inline-flex;align-items:center;gap:5px;background:#f2f4ec;border-radius:5px;padding:4px 6px;font-size:10px;text-transform:capitalize}.address-row{display:grid;grid-template-columns:62px 1fr;gap:8px;margin-top:9px;font-size:11px}.address-row>span:first-child{color:var(--muted)}.status-tag{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-size:10px;background:var(--accent2);padding:3px 7px;border-radius:20px}.status-tag.warm{background:#f6eddf;color:#975b2d}.piece-note{margin-top:12px!important;font-size:11px!important}.principle{font-size:11px;margin-top:11px;padding:10px 12px;border-radius:9px;background:#eef2e8;border-left:3px solid #86a587;color:#405d51;line-height:1.65}.phase-tag{display:inline-flex;padding:3px 7px;background:#eaf0e5;color:var(--accent);border-radius:4px;font-size:9px;text-transform:uppercase;letter-spacing:.7px;font-weight:700}.stage-item{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:11px;color:#7a8780}.stage-item.current{color:var(--ink);font-weight:700}.stage-item.done{color:var(--accent)}.stage-circle{border:1px solid #d1dbce;border-radius:50%;display:grid;place-items:center;width:20px;height:20px;font-size:9px;flex-shrink:0}.stage-item.current .stage-circle{color:white;background:var(--accent);border-color:var(--accent)}.stage-list{padding:14px 20px}.solve-summary{border-top:1px solid var(--line);padding:15px 20px}.solve-summary h3{margin:5px 0;font-size:15px}.solve-summary p{margin:5px 0}.solve-meter{height:4px;background:#dce4d8;border-radius:8px;margin:11px 0;overflow:hidden}.solve-meter>span{display:block;height:100%;background:var(--accent)}.statline{display:flex;gap:14px;font-size:11px;align-items:center}.statline strong{font-size:19px;font-weight:600;letter-spacing:-.5px}.bottomline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:20px;padding:15px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.bottomline .left{display:flex;align-items:center;gap:12px}.bottomline button{font-size:10px;padding:4px 8px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90vw;background:var(--dark);color:white;box-shadow:0 5px 30px #0002;border-radius:10px;padding:12px 20px;font-size:12px;z-index:100;pointer-events:none}.quizbox{padding:14px 20px;border-top:1px solid var(--line);background:#f8f8f0}.quizbox h4{margin:0;font-size:12px}.quizbox button{width:100%;text-align:left;font-size:10px;margin:4px 0;padding:7px 10px}.quiz-answer{font-size:11px;color:var(--accent);margin-top:7px}.modal-backdrop{position:fixed;inset:0;background:#142723a8;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}.modal{background:var(--card);width:800px;max-width:96vw;max-height:92vh;overflow:auto;border-radius:18px;box-shadow:0 25px 90px #0003;padding:26px}.modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.modal h2{margin:3px 0;font-size:24px;letter-spacing:-.6px}.modal p{font-size:12px;color:var(--muted);line-height:1.8}.modal .close{padding:5px 11px;font-size:18px}.paint-layout{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:20px;align-items:center}.paint-net{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:13px;padding:16px 0}.paint-face{min-width:0}.paint-label{font-size:10px;text-align:center;font-weight:700;margin-bottom:4px}.paint-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#253e3b;padding:4px;border-radius:7px}.paint-tile{aspect-ratio:1;padding:0;border-radius:3px;border:0;font-size:11px;box-shadow:none;min-width:0}.paint-tile:disabled{opacity:1;cursor:not-allowed}.palette{display:flex;flex-direction:column;gap:5px}.palette button{display:flex;gap:7px;align-items:center;font-size:11px;text-align:left}.palette button .count{margin-left:auto;font-weight:400}.paint-error{padding:10px 12px;border-radius:8px;background:#fff0e3;color:#994e2c;font-size:12px;line-height:1.6}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.about-grid section{background:#f3f5ed;border-radius:10px;padding:15px}.about-grid h3{font-size:14px;margin:0}.about-grid p{font-size:11px}.about-grid a{color:var(--accent)}.modal kbd{font-family:inherit;border:1px solid #cbd6c8;border-radius:4px;background:#fff;padding:2px 5px;font-size:10px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1350px){#cubeSvg,.net-stage{height:370px}.layout{grid-template-columns:285px minmax(0,1fr)}.hero h1{font-size:40px}}
+@media(max-width:1100px){.app{padding:0 20px 20px}.layout{grid-template-columns:235px minmax(0,1fr);gap:12px}.visuals,.insight-row{gap:12px}.hero h1{font-size:31px}.hero .intro-note{display:none}.sidebar-head{padding:18px 16px}.card-heading{padding:16px 14px 0}.card-heading h3{font-size:14px}#cubeSvg,.net-stage{height:280px}.dock-top{flex-wrap:wrap}.dock-actions{margin-left:auto}.move-label h3{font-size:13px}.insight-card{padding:15px}.face-button{font-size:9px;padding:5px 6px}.view-controls{justify-content:center}.net-key{min-height:72px}.mini-tabs button{padding:4px 6px}}
+@media(max-width:800px){.app{padding:0 15px 20px}.brandbar{padding:15px 0}.brandmeta>span{display:none}.hero{padding:20px 0}.hero h1{font-size:30px}.hero p{font-size:12px}.layout{display:flex;flex-direction:column}.sidebar{width:100%}.sidebar-head{padding:16px 18px}.sidebar h2{font-size:21px;margin:5px 0}.sidebar p{margin:6px 0}.lesson-navigation{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 10px}.lesson-btn{padding:8px 6px;gap:5px;font-size:9px}.lesson-btn .num{min-width:13px;font-size:9px}.sidebar-foot{padding:10px 18px}.lesson-action{width:auto;font-size:11px;padding:7px 10px}.workspace{width:100%}.toolbar-actions button{padding:7px 8px;font-size:10px}.mode-tabs button{padding:8px 14px;font-size:11px}.visual-card .card-heading h3{font-size:15px}#cubeSvg,.net-stage{height:290px}.sidebar .stage-list{display:grid;grid-template-columns:1fr 1fr;padding:10px 18px}.sidebar .solve-summary{padding:12px 18px}.bottomline{flex-wrap:wrap}.bottomline .left{gap:7px}.paint-layout{grid-template-columns:minmax(0,1fr) 125px}.modal{padding:20px}}
+@media(max-width:560px){.hero h1{font-size:28px;letter-spacing:-1px}.hero p{font-size:11px}.toolbar{gap:8px}.toolbar-actions{gap:3px}.toolbar-actions button{padding:7px}.visuals{grid-template-columns:1fr}.visual-card .card-heading{padding:16px 18px 0}.visual-card .card-heading h3{font-size:17px}#cubeSvg{height:330px}.net-stage{height:360px}.view-controls{justify-content:space-between;padding:10px 18px}.net-key{min-height:44px;justify-content:center}.insight-row{grid-template-columns:1fr}.dock-actions{margin-left:0;width:100%}.dock-actions .primary{flex:1}.move-label{gap:8px}.move-label h3{font-size:13px}.turn-symbol{width:39px;height:39px;font-size:24px}.move-dock{padding:14px}.face-picker{gap:3px}.face-button{font-size:9px;padding:6px}.directions{margin-left:auto}.lesson-navigation{grid-template-columns:repeat(2,1fr)}.lesson-btn{font-size:10px;padding:7px 9px}.paint-layout{display:flex;flex-direction:column;gap:2px}.paint-net{width:100%;gap:7px}.palette{flex-direction:row;flex-wrap:wrap;width:100%}.palette button{flex:1 1 29%;padding:6px}.modal{padding:17px}.modal h2{font-size:21px}.modal-backdrop{padding:8px}.paint-label{font-size:9px}.about-grid{grid-template-columns:1fr}.sequence-bar{flex-wrap:wrap}.sequence-info{min-width:160px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.mobile-quick{display:none}
+@media(max-width:560px){
+ body{padding-bottom:78px}.app{padding-bottom:15px}
+ .mobile-quick{position:fixed;left:8px;right:8px;bottom:8px;z-index:90;display:flex;align-items:center;gap:6px;padding:9px 10px;border:1px solid #b8cbbb;border-radius:13px;background:#fffefaed;backdrop-filter:blur(15px);box-shadow:0 4px 28px #173a3926}
+ .mobile-quick .quick-caption{flex:1;font-size:10px;line-height:1.4;min-width:0}.mobile-quick .quick-caption strong{display:block;font-size:11px}
+ .mobile-quick button{min-height:39px;padding:7px 10px;font-size:11px}.modal-open .mobile-quick{display:none}
+ .net-stage{height:auto;aspect-ratio:610/482;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="brandbar"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z M3 9.5l13 8 13-8 M16 17.5V30 M9.5 5.7l13 7.7v13 M22.5 5.7l-13 7.7v13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>CUBE <span>/</span> PATHS</div><div class="brandmeta"><span>AN INTERACTIVE CUBE CLASSROOM</span><span class="pill"><i class="dot"></i> WORKS OFFLINE</span><button class="quiet small" id="aboutBtn">How to use ↗</button></div></header>
+<section class="hero"><div><h1>See the move.<br>Understand the cube.</h1><p>A 3×3 cube is a system of connected pieces. Learn their homes, follow their paths, and restore what you move.</p></div><div class="intro-note"><span class="eyebrow">A different way in</span><br>No strings of letters.<br>No memorization required.<br>One visible idea at a time.</div></section>
+<div class="toolbar"><nav class="mode-tabs" aria-label="Learning mode"><button data-mode="learn" class="active">01&nbsp; Learn</button><button data-mode="explore">02&nbsp; Explore</button><button data-mode="solve">03&nbsp; Solve</button></nav><div class="toolbar-actions"><button id="scrambleBtn" title="Create a new legal scramble">⤨&nbsp; Mix cube</button><button id="resetBtn">↺&nbsp; Solved cube</button><button id="paintBtn">Use my cube</button></div></div>
+<main class="layout">
+<aside id="sidebar" class="card sidebar" aria-label="Teaching guide"></aside>
+<div class="workspace">
+<div class="visuals">
+<section class="card visual-card"><div class="card-heading"><div><div class="eyebrow">01 / Space view</div><h3>Turn it in your hands.</h3></div><button class="icon-button" id="homeCameraBtn" title="Return to the starting view" aria-label="Return to the starting view">⌂</button></div><div class="cube-stage"><svg id="cubeSvg" viewBox="0 0 460 370" role="img" aria-label="Interactive 3D cube. Drag to look around. Click a sticker to follow its piece."></svg><div class="canvas-hint">Drag to look around · Tap a sticker to follow its piece</div></div><div class="view-controls"><div class="camera-pills"><button class="small" data-camera="front">Front</button><button class="small" data-camera="top">Top</button><button class="small" data-camera="bottom">Bottom</button></div><label class="toggle"><input type="checkbox" id="explodeToggle">Separate pieces</label></div></section>
+<section class="card visual-card"><div class="card-heading"><div><div class="eyebrow">02 / Unfolded view</div><h3>Same cube, opened out.</h3></div><label class="toggle" style="margin-top:4px"><input type="checkbox" id="pathsToggle" checked>Paths</label></div><div class="net-stage"><svg id="netSvg" viewBox="0 0 610 482" role="img" aria-label="Unfolded six-face cube map. Circles identify a whole piece; arrows preview its next move."></svg></div><div class="net-key"><span><i class="key-symbol"></i>Selected piece</span><span><i class="key-symbol home"></i>Its home</span><span><i class="key-symbol next">➜</i>Next path</span><label class="toggle"><input type="checkbox" id="labelsToggle">Color letters</label></div></section>
+</div>
+<section class="card move-dock" aria-label="Turn controls"><div class="dock-top"><div class="move-label"><div class="turn-symbol" id="turnSymbol">↷</div><div><div class="eyebrow" id="moveEyebrow">Try a turn</div><h3 id="moveTitle">Turn the green-center face</h3><p id="moveSubtitle">Clockwise, looking directly at that face.</p></div></div><div class="dock-actions"><button id="undoBtn" title="Undo last turn" aria-label="Undo last turn">↶</button><button id="redoBtn" title="Redo last turn" aria-label="Redo last turn">↷</button><button id="previewBtn">Preview</button><button id="nextMoveBtn" class="primary">Make turn →</button></div></div><div class="dock-bottom"><div class="face-picker" id="facePicker" aria-label="Choose a face"></div><div class="directions" aria-label="Turn direction"><button data-dir="-1" title="Counterclockwise quarter-turn">↶</button><button data-dir="1" class="active" title="Clockwise quarter-turn">↷</button><button data-dir="2" title="Half-turn">½</button></div></div><div class="sequence-bar hidden" id="sequenceBar"><div class="sequence-info" id="sequenceInfo"></div><button class="small" id="playActionBtn">▶ Play action</button><button class="small" id="playAllBtn">▶ Play route</button><button class="small hidden" id="pauseBtn">Ⅱ Pause</button><label class="toggle"><input type="checkbox" id="slowToggle" checked>Slow</label></div></section>
+<div class="insight-row">
+<section class="card insight-card"><div class="orbit-head"><div><div class="eyebrow muted">03 / Movement circles</div><h3 id="orbitTitle">One turn. Two loops.</h3></div><div class="mini-tabs"><button data-orbit="edge" class="active">Edges</button><button data-orbit="corner">Corners</button></div></div><svg id="orbitSvg" viewBox="0 0 410 180" role="img" aria-label="Circular diagram of piece positions affected by the next turn"></svg><p class="orbit-note" id="orbitNote">A quarter-turn cycles four edges and four corners. They travel together, but never exchange types.</p></section>
+<section class="card insight-card" id="inspector" aria-label="Selected piece information"></section>
+</div>
+</div>
+</main>
+<footer class="bottomline"><div class="left"><span class="pill"><i class="dot"></i><span id="homeCounter">20 / 20 pieces home</span></span><span id="moveCounter">0 turns made</span></div><span>Space: make turn · ← / →: undo / redo · All processing stays in your browser.</span><button class="quiet" id="sourcesBtn">Method & sources</button></footer>
+</div>
+<div class="mobile-quick" aria-label="Quick turn controls"><div class="quick-caption" id="quickCaption"><strong>Green face</strong>Clockwise</div><button id="quickUndo" aria-label="Undo turn">↶</button><button id="quickPreview">Preview</button><button id="quickNext" class="primary">Turn →</button></div>
+<div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="modalRoot"></div>
+<script id="coreCode">/* Cube Paths: original geometric cube model and goal-directed teaching planner. */
+(function(root){
+'use strict';
+const FACE_ORDER=['U','R','F','D','L','B'];
+const FACES={
+ U:{n:[0,1,0],right:[1,0,0],down:[0,0,1],name:'Top',colorName:'Yellow',hex:'#f3ce48',letter:'Y'},
+ R:{n:[1,0,0],right:[0,0,-1],down:[0,-1,0],name:'Right',colorName:'Red',hex:'#e76b61',letter:'R'},
+ F:{n:[0,0,1],right:[1,0,0],down:[0,-1,0],name:'Front',colorName:'Green',hex:'#3da781',letter:'G'},
+ D:{n:[0,-1,0],right:[1,0,0],down:[0,0,-1],name:'Bottom',colorName:'White',hex:'#f5f3e9',letter:'W'},
+ L:{n:[-1,0,0],right:[0,0,1],down:[0,-1,0],name:'Left',colorName:'Orange',hex:'#eea14b',letter:'O'},
+ B:{n:[0,0,-1],right:[-1,0,0],down:[0,-1,0],name:'Back',colorName:'Blue',hex:'#618ed1',letter:'B'}
+};
+const key=p=>p.join(','), add=(a,b)=>a.map((v,i)=>v+b[i]), scale=(a,k)=>a.map(v=>v*k);
+function rotate(v,axis,q){
+ let p=v.slice(); q=((q%4)+4)%4;
+ for(let k=0;k<q;k++){
+  if(axis===0)p=[p[0],-p[2],p[1]];
+  else if(axis===1)p=[p[2],p[1],-p[0]];
+  else p=[-p[1],p[0],p[2]];
+ }
+ return p;
+}
+const SLOTS=[], PIECES=[], pieceMap=new Map(), slotMap=new Map();
+for(const f of FACE_ORDER){
+ const d=FACES[f];
+ for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+  const p=add(add(d.n,scale(d.right,c-1)),scale(d.down,r-1));
+  const pk=key(p);
+  if(!pieceMap.has(pk)){pieceMap.set(pk,PIECES.length); PIECES.push({id:PIECES.length,p,slots:[]});}
+  const s={index:SLOTS.length,face:f,row:r,col:c,p,n:d.n.slice(),piece:pieceMap.get(pk)};
+  SLOTS.push(s); PIECES[s.piece].slots.push(s.index);slotMap.set(pk+'|'+key(s.n),s.index);
+ }
+}
+for(const p of PIECES){p.type=p.slots.length===1?'center':p.slots.length===2?'edge':'corner'; p.faces=p.slots.map(i=>SLOTS[i].face);p.colors=p.faces.map(f=>FACES[f].colorName.toLowerCase());}
+const SOLVED=Array.from({length:54},(_,i)=>i);
+const MOVES=[], PERMS={};
+function parseMoves(s){if(Array.isArray(s))return s.slice();return (s||'').trim().split(/\s+/).filter(Boolean);}
+function inverse(s){return parseMoves(s).reverse().map(m=>m.length===1?m+"'":m[1]==="'"?m[0]:m).join(' ');}
+for(const f of FACE_ORDER){
+ const n=FACES[f].n,axis=n.findIndex(v=>v!==0),sign=n[axis];
+ for(const suffix of ['','2',"'"]){
+  const m=f+suffix,quarters=suffix==='2'?2:suffix==="'"?-1:1;
+  const perm=SLOTS.map(s=>{
+   if(s.p[axis]!==sign)return s.index;
+   const p=rotate(s.p,axis,-sign*quarters),nn=rotate(s.n,axis,-sign*quarters);
+   return slotMap.get(key(p)+'|'+key(nn));
+  });
+  MOVES.push(m);PERMS[m]=perm;
+ }
+}
+function apply(state,m){const out=new Array(54),p=PERMS[m];if(!p)throw new Error('Unknown turn: '+m);for(let i=0;i<54;i++)out[p[i]]=state[i];return out;}
+function applySeq(state,seq){let s=state.slice();for(const m of parseMoves(seq))s=apply(s,m);return s;}
+function combinedPerm(seq){const out=applySeq(SOLVED,seq),p=[];for(let i=0;i<54;i++)p[out[i]]=i;return p;}
+function solved(state){return state.every((v,i)=>v===i);}
+function homeCount(state){return PIECES.filter(p=>p.type!=='center'&&p.slots.every(i=>state[i]===i)).length;}
+function inHome(state,p){return p.slots.every(i=>state[i]===i);}
+function pieceAt(state,slot){return PIECES[SLOTS[state[slot]].piece];}
+function piecePosition(state,id){const p=PIECES[id];return SLOTS[state.indexOf(p.slots[0])].p;}
+function pieceLocation(state,id){return pieceMap.get(key(piecePosition(state,id)));}
+function faceletColor(state,i){return SLOTS[state[i]].face;}
+function effect(seq){const s=applySeq(SOLVED,seq);return PIECES.filter(p=>!inHome(s,p)&&p.type!=='center').map(p=>p.id);}
+function cyclePositions(move,type){
+ const perm=PERMS[move],map=new Map();
+ for(const p of PIECES.filter(p=>p.type===type)){map.set(p.id,SLOTS[perm[p.slots[0]]].piece);}
+ const seen=new Set(),cycles=[];
+ for(const id of map.keys())if(!seen.has(id)){
+  const cycle=[];let k=id;while(!seen.has(k)){cycle.push(k);seen.add(k);k=map.get(k);}if(cycle.length>1)cycles.push(cycle);
+ }
+ return cycles;
+}
+function humanMove(m){const f=FACES[m[0]];return {face:m[0],name:f.name,color:f.colorName,dir:m[1]==="'"?'counterclockwise':m[1]==='2'?'half-turn':'clockwise',icon:m[1]==="'"?'↶':m[1]==='2'?'↻ ½':'↷',text:`Turn the ${f.colorName.toLowerCase()}-center face ${m[1]==="'"?'a quarter-turn counterclockwise':m[1]==='2'?'a half-turn':'a quarter-turn clockwise'}.`};}
+function verticalRotate(seq,n){const ring=['F','R','B','L'];return parseMoves(seq).map(m=>ring.includes(m[0])?ring[(ring.indexOf(m[0])+n)%4]+m.slice(1):m).join(' ');}
+function action(seq,name,why,kind='restore'){
+ const moves=parseMoves(seq),perm=combinedPerm(moves),changed=PIECES.filter(p=>p.slots.some(i=>perm[i]!==i));
+ return {moves,perm,name,why,kind,changed:changed.map(p=>p.id)};
+}
+const topTurns=['U',"U'",'U2'].map(m=>action(m,'Move the working layer','Only the yellow layer moves. The completed lower layers stay together.','setup'));
+const bottomEdges=PIECES.filter(p=>p.type==='edge'&&p.p[1]===-1);
+const bottomCorners=PIECES.filter(p=>p.type==='corner'&&p.p[1]===-1);
+const middleEdges=PIECES.filter(p=>p.type==='edge'&&p.p[1]===0);
+const upperEdges=PIECES.filter(p=>p.type==='edge'&&p.p[1]===1);
+const upperCorners=PIECES.filter(p=>p.type==='corner'&&p.p[1]===1);
+let crossDistance=null,crossMaps=null;
+const edgeSlots=SLOTS.filter(s=>PIECES[s.piece].type==='edge').map(s=>s.index),edgeIdx=new Map(edgeSlots.map((v,i)=>[v,i]));
+const crossCanonical=bottomEdges.map(p=>p.slots[0]);
+function crossCode(state){let out=0,w=1;for(const id of crossCanonical){out+=edgeIdx.get(state.indexOf(id))*w;w*=24;}return out;}
+function nextCode(code,map){const a=code%24;code=(code/24)|0;const b=code%24;code=(code/24)|0;const c=code%24;const d=(code/24)|0;return map[a]+24*map[b]+576*map[c]+13824*map[d];}
+function initCross(){
+ if(crossDistance)return;
+ crossMaps=MOVES.map(m=>edgeSlots.map(i=>edgeIdx.get(PERMS[m][i])));
+ const count=24**4,dist=new Int8Array(count).fill(-1),queue=new Int32Array(count),start=crossCode(SOLVED);
+ dist[start]=0;queue[0]=start;let head=0,tail=1;
+ while(head<tail){const code=queue[head++],d=dist[code]+1;for(let m=0;m<18;m++){const n=nextCode(code,crossMaps[m]);if(dist[n]===-1){dist[n]=d;queue[tail++]=n;}}}
+ crossDistance=dist;
+}
+function crossRoute(state){initCross();let code=crossCode(state),out=[];if(crossDistance[code]<0)throw new Error('The white cross is not reachable. Check the cube colors.');
+ while(crossDistance[code]>0){let found=false;for(let m=0;m<18;m++){const n=nextCode(code,crossMaps[m]);if(crossDistance[n]===crossDistance[code]-1){out.push(MOVES[m]);code=n;found=true;break;}}if(!found)throw new Error('Cross planning failed.');}
+ return out;
+}
+function onePieceRoute(state,p,actions){
+ const start=state.indexOf(p.slots[0]),goal=p.slots[0];if(start===goal)return [];
+ const dist=new Array(54).fill(Infinity),prev=new Array(54),prevAction=new Array(54),done=new Set();dist[start]=0;
+ while(done.size<54){let at=-1,best=Infinity;for(let i=0;i<54;i++)if(!done.has(i)&&dist[i]<best){best=dist[i];at=i;}if(at===-1)break;if(at===goal)break;done.add(at);
+  actions.forEach((a,j)=>{const dest=a.perm[at],cost=dist[at]+a.moves.reduce((n,m)=>n+(m[1]==='2'?2:1),0);if(cost<dist[dest]){dist[dest]=cost;prev[dest]=at;prevAction[dest]=j;}});
+ }
+ if(!isFinite(dist[goal]))throw new Error('No piece route exists with these protected pieces.');
+ const route=[];for(let at=goal;at!==start;at=prev[at])route.push(actions[prevAction[at]]);return route.reverse();
+}
+function shortGoalRoute(start,actions,keyFn,goal,maxStates=10000){
+ if(goal(start))return [];
+ const states=[start],prev=[-1],via=[-1],seen=new Set([keyFn(start)]);let head=0;
+ while(head<states.length){const index=head++,s=states[index];for(let j=0;j<actions.length;j++){
+  const n=applySeq(s,actions[j].moves),k=keyFn(n);if(seen.has(k))continue;seen.add(k);const id=states.length;states.push(n);prev.push(index);via.push(j);
+  if(goal(n)){const route=[];for(let x=id;x>0;x=prev[x])route.push(actions[via[x]]);return route.reverse();}
+  if(states.length>maxStates)throw new Error('Teaching search exceeded its state limit.');
+ }}throw new Error('The final-layer arrangement is not reachable.');
+}
+function orientations(state,ps){return ps.map(p=>p.slots.findIndex(i=>['U','D'].includes(SLOTS[state[i]].face)));}
+function cornersInPlace(state){return upperCorners.every(p=>pieceAt(state,p.slots[0]).id===p.id);}
+function positionsKey(state,ps){return ps.map(p=>pieceAt(state,p.slots[0]).id).join(',');}
+function rotationsActions(base,name,why,kind){const a=[];for(let n=0;n<4;n++){const seq=verticalRotate(base,n);a.push(action(seq,name,why,kind));a.push(action(inverse(seq),name,why,kind));}return a;}
+function planSolve(initial){
+ let state=initial.slice(),chunks=[];
+ const addChunk=(a,stage,target=null,protectedIds=[])=>{const before=state;state=applySeq(state,a.moves);chunks.push({moves:a.moves.slice(),name:a.name,why:a.why,kind:a.kind,stage,target,protectedIds:protectedIds.slice(),before:before.slice(),after:state.slice()});};
+ const cross=crossRoute(state);
+ for(const m of cross)addChunk(action(m,'Connect the white edges','Each white edge belongs between the white center and its other color center. Follow the highlighted pieces, not just the white stickers.','cross'),0,null);
+ const locked=bottomEdges.map(p=>p.id);
+ // Side / top / side-back actions preserve every bottom edge, and disturb only one bottom corner.
+ const cornerActions=topTurns.slice();
+ for(const f of ['F','R','B','L'])for(const suffix of ['',"'"])for(const u of ['U',"U'",'U2']){
+  const first=f+suffix,seq=[first,u,inverse(first)].join(' ');
+  cornerActions.push(action(seq,'Open, move, close',`Open a side to connect it to the top working layer, move a corner across, then close the same side. The white cross returns when this small action finishes.`,'corner'));
+ }
+ for(const p of bottomCorners){
+  const allowed=cornerActions.filter(a=>locked.every(id=>!a.changed.includes(id)));
+  for(const a of onePieceRoute(state,p,allowed))addChunk(a,1,p.id,locked);
+  if(!inHome(state,p))throw new Error('Corner checkpoint failed.');locked.push(p.id);
+ }
+ const midActions=[...topTurns,...rotationsActions("U R U' R' U' F' U F",'Make room, insert, restore','Use the top as a working area. Open one side, transfer the edge, then restore the neighboring side. The first layer is restored at the end of this action.','middle')];
+ for(const p of middleEdges){
+  const allowed=midActions.filter(a=>locked.every(id=>!a.changed.includes(id)));
+  for(const a of onePieceRoute(state,p,allowed))addChunk(a,2,p.id,locked);
+  if(!inHome(state,p))throw new Error('Middle-edge checkpoint failed.');locked.push(p.id);
+ }
+ const eoActions=[...topTurns,...rotationsActions("F R U R' U' F'",'Turn the yellow edges upward','Borrow a side slice, work in the top layer, and restore the side. Yellow edge stickers turn upward; the first two layers return at the end.','orient')];
+ const eoGoal=s=>upperEdges.every(p=>SLOTS[s[p.slots.find(i=>SLOTS[i].face==='U')]].face==='U');
+ const eoKey=s=>upperEdges.map(p=>SLOTS[s[p.slots.find(i=>SLOTS[i].face==='U')]].face==='U'?1:0).join('');
+ for(const a of shortGoalRoute(state,eoActions,eoKey,eoGoal))addChunk(a,3,null,locked);
+ const coActions=[...topTurns,...rotationsActions("R U R' U R U2 R'",'Turn the yellow corners upward','A connected round trip changes the orientation of top corners while restoring the lower layers and keeping yellow edges facing up. Follow the moving corners through the whole action.','orient')];
+ const coKey=s=>orientations(s,upperCorners).join(',');
+ const coGoal=s=>upperCorners.every(p=>SLOTS[s[p.slots.find(i=>SLOTS[i].face==='U')]].face==='U');
+ for(const a of shortGoalRoute(state,coActions,coKey,coGoal))addChunk(a,4,null,locked);
+ const cpActions=[...topTurns,...rotationsActions("R' F R' B2 R F' R' B2 R2",'Cycle three corner homes','Three top corners trade places. Their colors stay together, their yellow stickers stay upward, and the other pieces return at the action boundary.','cycle')];
+ for(const a of shortGoalRoute(state,cpActions,s=>positionsKey(s,upperCorners),cornersInPlace))addChunk(a,5,null,locked);
+ const epActions=rotationsActions("R U' R U R U R U' R' U' R2",'Cycle the final three edges','Three top edges exchange homes. Follow their circles: the corners and lower layers are restored when the complete round trip ends.','cycle');
+ for(const a of shortGoalRoute(state,epActions,s=>positionsKey(s,upperEdges),solved))addChunk(a,6,null,[...locked,...upperCorners.map(p=>p.id)]);
+ if(!solved(state))throw new Error('The teaching plan did not finish at a solved cube.');
+ return chunks;
+}
+// Fixed facelet order for validating manually painted cubes. A corner's three colors also have a fixed handedness.
+const CORNER_FACES=[['U','R','F'],['U','F','L'],['U','L','B'],['U','B','R'],['D','F','R'],['D','L','F'],['D','B','L'],['D','R','B']];
+const EDGE_FACES=[['U','R'],['U','F'],['U','L'],['U','B'],['D','R'],['D','F'],['D','L'],['D','B'],['F','R'],['F','L'],['B','L'],['B','R']];
+function orderedSlots(fs){const pos=fs.map(f=>FACES[f].n).reduce(add,[0,0,0]);return fs.map(f=>slotMap.get(key(pos)+'|'+key(FACES[f].n)));}
+const CORNER_SLOTS=CORNER_FACES.map(orderedSlots),EDGE_SLOTS=EDGE_FACES.map(orderedSlots);
+function parity(p){let n=0;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)n+=p[i]>p[j]?1:0;return n%2;}
+function validateColors(colors){
+ if(!Array.isArray(colors)||colors.length!==54)return {ok:false,error:'Please fill all 54 stickers.'};
+ for(const f of FACE_ORDER){if(colors.filter(c=>c===f).length!==9)return {ok:false,error:`Use exactly nine ${FACES[f].colorName.toLowerCase()} stickers.`};const mid=SLOTS.find(s=>s.face===f&&s.row===1&&s.col===1).index;if(colors[mid]!==f)return {ok:false,error:'The six centers must stay in their labeled positions.'};}
+ const result=new Array(54),cp=[],co=[],ep=[],eo=[];
+ for(const p of PIECES){
+  const cs=p.slots.map(i=>colors[i]).sort().join('');const homes=PIECES.filter(q=>q.slots.map(i=>SLOTS[i].face).sort().join('')===cs);
+  if(homes.length!==1)return {ok:false,error:'A piece has an impossible color combination. Edges need two neighboring colors; corners need three.'};
+  const home=homes[0];for(const i of p.slots)result[i]=home.slots.find(j=>SLOTS[j].face===colors[i]);
+ }
+ if(new Set(result).size!==54)return {ok:false,error:'A piece appears twice, and another is missing. Check the matching colors on every edge and corner.'};
+ for(let i=0;i<8;i++){
+  const cs=CORNER_SLOTS[i].map(j=>colors[j]);const ori=cs.findIndex(f=>f==='U'||f==='D');if(ori<0)return {ok:false,error:'Every corner needs either a white or a yellow sticker.'};
+  const rotated=[cs[ori],cs[(ori+1)%3],cs[(ori+2)%3]],id=CORNER_FACES.findIndex(a=>a.join('')===rotated.join(''));
+  if(id<0)return {ok:false,error:'A corner has its colors mirrored. Check the order of its three stickers.'};cp.push(id);co.push(ori);
+ }
+ for(let i=0;i<12;i++){
+  const cs=EDGE_SLOTS[i].map(j=>colors[j]);let id=EDGE_FACES.findIndex(a=>a.join('')===cs.join('')),o=0;
+  if(id<0){id=EDGE_FACES.findIndex(a=>a.join('')===cs.slice().reverse().join(''));o=1;}
+  if(id<0)return {ok:false,error:'An edge has an impossible color combination.'};ep.push(id);eo.push(o);
+ }
+ if(co.reduce((a,b)=>a+b,0)%3!==0)return {ok:false,error:'The corner twists do not balance. A single twisted corner cannot be made by legal turns. Check the corner stickers.'};
+ if(eo.reduce((a,b)=>a+b,0)%2!==0)return {ok:false,error:'The edge flips do not balance. A single flipped edge cannot be made by legal turns. Check the edge stickers.'};
+ if(parity(cp)!==parity(ep))return {ok:false,error:'Two pieces appear to have been swapped by themselves. That is not reachable by legal turns. Check their locations.'};
+ return {ok:true,state:result};
+}
+const api={FACE_ORDER,FACES,SLOTS,PIECES,SOLVED,MOVES,PERMS,pieceMap,slotMap,key,add,scale,rotate,parseMoves,inverse,apply,applySeq,combinedPerm,solved,homeCount,inHome,pieceAt,piecePosition,pieceLocation,faceletColor,effect,cyclePositions,humanMove,verticalRotate,action,planSolve,crossRoute,validateColors,bottomEdges,bottomCorners,middleEdges,upperEdges,upperCorners,CORNER_SLOTS,EDGE_SLOTS};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;root.CubePaths=api;
+})(typeof self!=='undefined'?self:globalThis);
+</script>
+<script>(function(){
+'use strict';
+const C=CubePaths,$=id=>document.getElementById(id),F=C.FACES,P=C.PIECES,S=C.SLOTS;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nameList=p=>p.faces.map(f=>F[f].colorName.toLowerCase()).join(' + ');
+const address=p=>p.faces.map(f=>F[f].name.toLowerCase()).join(' / ');
+const homePiece=(type,faces)=>P.find(p=>p.type===type&&faces.every(f=>p.faces.includes(f)));
+const representative=(p,f)=>p.slots.find(i=>S[i].face===f)??p.slots[0];
+let cube=C.SOLVED.slice(),selected=homePiece('edge',['U','F']).id,selectedFace='F',direction=1,mode='learn',lesson=0;
+let yaw=-.62,pitch=.47,explode=false,paths=true,labels=false,orbitType='edge';
+let busy=false,playing=false,history=[],redo=[],guide=null,guideVersion=0,totalTurns=0,quiz=null,completed=new Set();
+let toastTimer=null,worker=null,pendingPlan=false,paintColors=null,paintColor='F',modalPreviousFocus=null;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stageNames=['White cross','White corners','Middle edges','Yellow edges face up','Yellow corners face up','Corners in their homes','Edges in their homes'];
+const stageWhys=[
+ 'Match each white edge to two centers, not just to other white stickers.',
+ 'A corner has three colors and only one home. Use the top as a working area.',
+ 'Edges without yellow belong between the side centers. Restore the first layer after each insertion.',
+ 'Facing the right way and being in the right place are different jobs. Start with facing.',
+ 'Turn yellow stickers upward without losing the completed lower layers.',
+ 'Now match each corner’s three colors to the centers around its home.',
+ 'Move the remaining edges in small cycles. The rest of the cube returns at every action boundary.'
+];
+const lessons=[
+ {title:'Centers are addresses',nav:'Read the addresses',body:'The six centers define the homes around the cube. The green–white edge belongs between the green and white centers, wherever that edge is now.',tip:'Centers keep their positions during face turns. Look at the center, not the current color of the whole face.',cta:'Highlight a center',action:'center'},
+ {title:'One piece. Several stickers.',nav:'Follow a whole piece',body:'An edge has two stickers. A corner has three. Tap any sticker: every sticker on that same physical piece is circled, including the ones on other faces.',tip:'On a flattened cube, stickers can look separated even though they are attached to one small piece.',cta:'Separate the pieces',action:'explode'},
+ {title:'A turn is a pair of loops',nav:'See the movement circles',body:'A quarter-turn carries four edges around one loop and four corners around another. Neither type becomes the other. The center stays at its address.',tip:'Choose a face, follow the circles, then predict where your selected piece will go.',cta:'Predict the next position',action:'quiz'},
+ {title:'Borrow. Change. Restore.',nav:'Make a round trip',body:'A useful move can disturb more pieces than it fixes. The trick is to reverse the borrowed moves after making a small change in the shared working area.',tip:'This complete example cycles exactly three corners. The other 17 movable pieces are restored. Watch all four phases, not only the first.',cta:'Play the first phase',action:'play'},
+ {title:'Match both colors',nav:'Build a white cross',body:'Four white edges make the cross, but white alone is not the test. Each edge’s side color must also match its side center.',tip:'In this prepared example, each target is already lined up above its matching center. A half-turn carries it down to the white side.',cta:'Preview the first connection',action:'preview'},
+ {title:'Open a door. Close it.',nav:'Insert a white corner',body:'A corner can enter its home through the top working layer. Open the side, bring the corner into the opening, then close the same side.',tip:'The white cross is temporarily disturbed. It is restored at the end of this three-turn action. Do not stop halfway.',cta:'Play the insertion',action:'play'},
+ {title:'Fit an edge between centers',nav:'Fit a middle edge',body:'The green–red edge belongs between the green and red centers, not on the white or yellow face. Make room, transfer the edge, then restore the neighboring pieces.',tip:'The complete insertion restores the first layer. The animated guide keeps the sequence on screen; you do not have to remember its letters.',cta:'Play the insertion',action:'play'},
+ {title:'Finish with a small cycle',nav:'Finish with small cycles',body:'Three remaining edges can trade homes while the rest returns unchanged. Track each whole edge through the action, not just its yellow sticker.',tip:'A finished yellow face can still have the wrong pieces underneath it. Check side colors against centers as well.',cta:'Play the three-edge cycle',action:'play'},
+ {title:'Put the ideas together',nav:'Solve a whole cube',body:'Start from a real scramble. The guide works through clear goals, highlights the active piece, and shows every turn. Pause whenever you want to predict the next effect.',tip:'Follow the destination and the restoration, not a memorized string. “Use my cube” lets you enter a physical cube instead.',cta:'Build my visual guide',action:'solve'}
+];
+function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3800);$('liveRegion').textContent=text;}
+function currentEntry(){return guide&&guide.index<guide.flat.length?guide.flat[guide.index]:null;}
+function nextMove(){return currentEntry()?.move || selectedFace+(direction===-1?"'":direction===2?'2':'');}
+function currentChunk(){const e=currentEntry();return e?guide.chunks[e.chunk]:null;}
+function stopPlaying(){playing=false;}
+function clearGuide(){stopPlaying();guide=null;quiz=null;}
+function resetHistory(){history=[];redo=[];totalTurns=0;}
+function selectForChunk(){const e=currentEntry();if(!e)return;const ch=guide.chunks[e.chunk];if(ch.target!==null&&ch.target!==undefined){selected=ch.target;return;}
+ if(guide.kind==='solve'){
+  const group=ch.stage===0?C.bottomEdges:ch.stage===1?C.bottomCorners:ch.stage===2?C.middleEdges:[3,6].includes(ch.stage)?C.upperEdges:C.upperCorners;
+  const p=group.find(p=>!C.inHome(cube,p))||group[0];if(p)selected=p.id;
+ }
+}
+function setGuide(chunks,kind){
+ const flat=[];chunks.forEach((ch,i)=>ch.moves.forEach((move,j)=>flat.push({move,chunk:i,step:j})));
+ guide={chunks,flat,index:0,kind,version:++guideVersion};resetHistory();selectForChunk();renderAll();
+}
+function demoChunk(moves,name,why,kind='restore',target=null,protectedIds=[]){return {moves:C.parseMoves(moves),name,why,kind,target,protectedIds,stage:0};}
+function loadLesson(i){
+ if(busy||pendingPlan)return;clearTimeout(toastTimer);$('toast').classList.add('hidden');clearGuide();mode='learn';lesson=i;cube=C.SOLVED.slice();resetHistory();explode=false;yaw=-.62;pitch=.47;selectedFace='F';direction=1;selected=homePiece('edge',['U','F']).id;
+ if(i===0)selected=homePiece('center',['F']).id;
+ if(i===1)selected=homePiece('corner',['U','F','R']).id;
+ if(i===2)orbitType='edge';
+ if(i===3){
+  selected=homePiece('corner',['U','F','R']).id;orbitType='corner';
+  setGuide([
+   demoChunk("R' D' R",'1 · Bring a corner into the workspace','Make a reversible trip. Notice which pieces leave home. We will reverse this exact trip after changing the shared area.'),
+   demoChunk('U','2 · Change the shared area','Move a different top corner into the place that the first trip uses. This is why undoing the trip will now have a different effect.','setup'),
+   demoChunk("R' D R",'3 · Reverse the first trip','Undo the first three turns in reverse order. Most displaced pieces travel back, but a different corner rides along.','restore'),
+   demoChunk("U'",'4 · Reverse the small change','Return the top layer. Exactly three corners have changed; all other movable pieces are back.','cycle')
+  ],'lesson');
+ }
+ if(i===4){
+  const solution=['F2','R2','B2','L2'];cube=C.applySeq(C.SOLVED,C.inverse(solution));
+  setGuide(solution.map(m=>demoChunk(m,'Connect '+F[m[0]].colorName.toLowerCase()+' to white','The target’s side color is aligned with its center. A half-turn carries the white sticker to the bottom while keeping the side color matched.','cross',homePiece('edge',['D',m[0]]).id)),'lesson');
+ }
+ if(i===5){
+  const moves="R U R'";cube=C.applySeq(C.SOLVED,C.inverse(moves));
+  setGuide([demoChunk(moves,'Open, transfer, close','Turn the right side to create an opening. Move the top layer to put the target above the opening. Reverse the side turn to close it. The white cross returns.','corner',homePiece('corner',['D','F','R']).id,C.bottomEdges.map(p=>p.id))],'lesson');
+ }
+ if(i===6){
+  const moves="U R U' R' U' F' U F";cube=C.applySeq(C.SOLVED,C.inverse(moves));
+  setGuide([demoChunk(moves,'Make room, insert, restore',`The edge’s home is between the green and ${F.R.colorName.toLowerCase()} centers. The top working layer lets the edge trade places with the slot’s current occupant; the first layer returns at the end.`,'middle',homePiece('edge',['F','R']).id,[...C.bottomEdges,...C.bottomCorners].map(p=>p.id))],'lesson');
+ }
+ if(i===7){
+  const moves="R U' R U R U R U' R' U' R2";cube=C.applySeq(C.SOLVED,C.inverse(moves));orbitType='edge';
+  setGuide([demoChunk(moves,'Cycle three edge homes','Follow the three out-of-place edges to their own centers. Other pieces are temporarily borrowed, but every corner and every lower-layer piece returns.','cycle',homePiece('edge',['U','F']).id,P.filter(p=>p.type!=='center'&&!C.upperEdges.includes(p)).map(p=>p.id))],'lesson');
+ }
+ if(i===8)cube=C.applySeq(C.SOLVED,"R U2 F' L2 D R' B U F2 D' L B2 R U' F L2 U B' D2 R");
+ $('explodeToggle').checked=explode;renderAll();
+}
+function setMode(m){
+ if(busy||pendingPlan)return;if(m===mode)return;
+ clearGuide();mode=m;if(m==='learn'){loadLesson(lesson);return;}renderAll();
+}
+function scramble(){
+ if(busy||pendingPlan)return;clearGuide();if(mode==='learn')mode='explore';let moves=[],last='';
+ for(let i=0;i<22;i++){let m;do{m=C.MOVES[Math.floor(Math.random()*18)];}while(m[0]===last);moves.push(m);last=m[0];}
+ cube=C.applySeq(C.SOLVED,moves);resetHistory();renderAll();toast('New legal scramble. Select a piece to explore, or choose Solve for a visual route.');
+}
+function startSolve(){
+ if(busy||pendingPlan)return;clearGuide();mode='solve';pendingPlan=true;renderAll();
+ const finish=chunks=>{pendingPlan=false;setGuide(chunks,'solve');if(!chunks.length)toast('Every piece is already home and correctly facing.');else toast('Your route is ready. Preview a turn, or play one complete action.');};
+ const fail=error=>{pendingPlan=false;renderAll();toast('Could not build the guide: '+error);};
+ try{
+  if(!worker&&window.Worker){
+   const source=$('coreCode').textContent+'\nself.onmessage=function(e){try{self.postMessage({ok:true,chunks:CubePaths.planSolve(e.data)});}catch(err){self.postMessage({ok:false,error:err.message});}};';
+   const url=URL.createObjectURL(new Blob([source],{type:'application/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);
+  }
+  if(worker){worker.onmessage=e=>e.data.ok?finish(e.data.chunks):fail(e.data.error);worker.onerror=()=>{worker.terminate();worker=null;setTimeout(()=>{try{finish(C.planSolve(cube));}catch(e){fail(e.message);}},20);};worker.postMessage(cube.slice());}
+  else setTimeout(()=>{try{finish(C.planSolve(cube));}catch(e){fail(e.message);}},20);
+ }catch(e){setTimeout(()=>{try{finish(C.planSolve(cube));}catch(err){fail(err.message);}},20);}
+}
+function stageChecks(){
+ const bottom=C.bottomEdges.every(p=>C.inHome(cube,p)),corners=C.bottomCorners.every(p=>C.inHome(cube,p)),middle=C.middleEdges.every(p=>C.inHome(cube,p));
+ const up=ps=>ps.every(p=>C.faceletColor(cube,representative(p,'U'))==='U');
+ const cp=C.upperCorners.every(p=>C.pieceAt(cube,p.slots[0]).id===p.id);
+ let checks=[bottom,corners,middle,up(C.upperEdges),up(C.upperCorners),cp,C.solved(cube)];
+ for(let i=1;i<checks.length;i++)checks[i]=checks[i]&&checks[i-1];return checks;
+}
+function renderSidebar(){
+ let html='';
+ if(mode==='learn'){
+  const l={...lessons[lesson]};if(lesson===6)l.body=l.body.replaceAll('green–red','green–'+F.R.colorName.toLowerCase()).replaceAll('green and red','green and '+F.R.colorName.toLowerCase());const isComplete=guide&&guide.index===guide.flat.length;
+  html=`<div class="sidebar-head"><div class="eyebrow muted">Lesson ${String(lesson+1).padStart(2,'0')} / ${lessons.length}</div><h2>${l.title}</h2><p>${l.body}</p><button class="primary lesson-action" data-action="lesson">${isComplete?'Replay this example ↺':l.cta}</button>${lesson<lessons.length-1?'<button class="quiet small" style="margin-top:7px" data-action="nextLesson">Next idea →</button>':''}</div><nav class="lesson-navigation" aria-label="Lesson chapters">${lessons.map((x,i)=>`<button class="lesson-btn ${i===lesson?'active':''}" data-lesson="${i}" ${i===lesson?'aria-current="step"':''}><span class="num">${String(i+1).padStart(2,'0')}</span><span>${x.nav}</span>${completed.has(i)?'<span class="check">✓</span>':''}</button>`).join('')}</nav><div class="sidebar-foot"><strong>What to notice</strong>${l.tip}</div>`;
+ }else if(mode==='explore'){
+  html=`<div class="sidebar-head"><div class="eyebrow muted">Your movement lab</div><h2>Ask the cube a question.</h2><p>Tap a piece. Choose a center-color face. Before turning, compare the 3D cube, the unfolded paths, and the movement circles.</p><button class="primary lesson-action" data-action="quiz">Predict the next position</button></div><div class="sidebar-foot"><strong>Look for relationships</strong>Where does this whole piece belong?<br>Which faces can reach its current position?<br>What else moves when you turn one face?<br>What comes back when you undo the turn?</div><div class="sidebar-head" style="border:0"><div class="eyebrow muted">A useful distinction</div><p><strong>Position:</strong> the piece is between the correct centers.<br><strong>Facing:</strong> each sticker points to its matching center.</p><div class="principle">Moving a piece home is not enough if it arrives twisted or flipped. Check all of its stickers.</div><button class="lesson-action" data-action="solve">Build a solve guide →</button></div>`;
+ }else{
+  const checks=stageChecks(),entry=currentEntry(),ch=currentChunk();
+  const done=guide&&guide.kind==='solve'&&!entry;
+  const activeStage=ch?.stage??checks.findIndex(v=>!v);
+  html=`<div class="sidebar-head"><div class="eyebrow muted">Goal-by-goal coach</div><h2>${done?'Every piece is home.':pendingPlan?'Finding piece paths…':'Solve by relationships.'}</h2><p>${done?'Every edge and corner is in the correct position and facing the right way. Try another scramble, then predict more of the route yourself.':pendingPlan?'Building a route that restores completed sections at each action boundary.':guide?'The highlighted goal is your destination. Watch the working area, then check what returns after each complete action.':'Use the cube already on screen, mix a new one, or enter a physical cube. The guide shows every turn without letter notation.'}</p>${!guide?`<button class="primary lesson-action" data-action="solve" ${pendingPlan?'disabled':''}>${pendingPlan?'Building guide…':'Build my visual guide →'}</button>`:done?'<button class="primary lesson-action" data-action="newScramble">Try another scramble</button>':''}</div><div class="stage-list">${stageNames.map((s,i)=>`<div class="stage-item ${checks[i]?'done':activeStage===i?'current':''}"><span class="stage-circle">${checks[i]?'✓':i+1}</span><span>${s}</span></div>`).join('')}</div>`;
+  if(guide){
+   const percent=guide.flat.length?Math.round(100*guide.index/guide.flat.length):100;
+   html+=`<div class="solve-summary"><div class="statline"><span><strong>${percent}%</strong> of route</span><span>${guide.index} / ${guide.flat.length} turns</span></div><div class="solve-meter"><span style="width:${percent}%"></span></div>${ch?`<span class="phase-tag">${esc(ch.kind)}</span><h3>${esc(ch.name)}</h3><p>${esc(stageWhys[ch.stage])}</p><div class="principle">${ch.protectedIds.length?`${ch.protectedIds.length} completed pieces return at the <strong>end of this action</strong>. Some may move temporarily.`:'Focus on connecting each white edge to its two matching centers.'}</div>`:'<div class="principle">Solved means all 20 movable pieces are correctly positioned <em>and</em> oriented. The centers were your reference points throughout.</div>'}</div>`;
+  }else html+='<div class="sidebar-foot"><strong>No memorization, not no structure</strong>The app keeps the short sequences for you. Your job is to follow the destination, predict the effect, and understand what gets restored.</div>';
+ }
+ if(quiz){html+=`<div class="quizbox"><h4>Where does this piece go?</h4><p>${esc(nameList(P[quiz.piece]))} · ${esc(C.humanMove(quiz.move).text)}</p>${quiz.options.map(id=>`<button data-answer="${id}">${esc(address(P[id]))}</button>`).join('')}<div class="quiz-answer">${esc(quiz.feedback||'Follow the whole piece to its next position.')}</div></div>`;}
+ $('sidebar').innerHTML=html;
+}
+function lessonAction(){
+ if(busy||pendingPlan)return;
+ if(guide&&guide.index===guide.flat.length){loadLesson(lesson);return;}
+ const a=lessons[lesson].action;
+ if(a==='center'){selected=homePiece('center',['F']).id;completed.add(lesson);toast('This green center is the reference for the front face. The eight surrounding pieces travel around it.');renderAll();}
+ else if(a==='explode'){explode=!explode;$('explodeToggle').checked=explode;selected=homePiece('corner',['U','F','R']).id;completed.add(lesson);renderAll();}
+ else if(a==='quiz')startQuiz();else if(a==='play')playGuide(false);else if(a==='preview')preview();else if(a==='solve')startSolve();
+}
+function renderControls(){
+ const m=nextMove(),hm=C.humanMove(m),entry=currentEntry(),ch=currentChunk(),finished=guide&&!entry;
+ $('turnSymbol').textContent=hm.icon;$('turnSymbol').style.fontSize=hm.dir==='half-turn'?'19px':'29px';
+ $('moveEyebrow').textContent=entry?`${guide.kind==='solve'?'Guided turn':'Example turn'} ${guide.index+1} of ${guide.flat.length}`:finished?'Action complete':'Try a turn';
+ $('moveTitle').textContent=finished?(guide.kind==='solve'?'All pieces are home.':'Notice what changed. Notice what returned.'):`Turn the ${hm.color.toLowerCase()}-center face`;
+ $('moveSubtitle').textContent=finished?'Explore freely or choose the next lesson.':hm.dir==='half-turn'?'Half-turn (180°). Either turning direction has the same result.':`${hm.dir==='clockwise'?'Clockwise':'Counterclockwise'} (90°), looking directly at that face.`;
+ $('nextMoveBtn').textContent=finished?'Complete ✓':entry?'Next turn →':'Make turn →';
+ $('undoBtn').disabled=busy||!history.length||pendingPlan;$('redoBtn').disabled=busy||!redo.length||pendingPlan;
+ $('quickCaption').innerHTML=finished?'<strong>Complete ✓</strong>Choose the next idea':`<strong>${esc(hm.color)} face</strong>${esc(hm.dir)}`;$('quickNext').textContent=finished?'Done ✓':entry?'Next →':'Turn →';$('quickNext').disabled=busy||pendingPlan||!!finished;$('quickPreview').disabled=busy||pendingPlan||!!finished;$('quickUndo').disabled=busy||pendingPlan||!history.length;
+ $('nextMoveBtn').disabled=busy||pendingPlan||!!finished;$('previewBtn').disabled=busy||pendingPlan||!!finished;
+ $('facePicker').innerHTML=C.FACE_ORDER.map(f=>`<button class="face-button ${m[0]===f?'active':''}" data-face="${f}" ${busy||guide||pendingPlan?'disabled':''} aria-label="Select ${F[f].colorName.toLowerCase()}-center ${F[f].name.toLowerCase()} face"><span class="swatch" style="background:${F[f].hex}"></span>${F[f].name}</button>`).join('');
+ document.querySelectorAll('[data-dir]').forEach(b=>{const d=m[1]==="'"?-1:m[1]==='2'?2:1;b.classList.toggle('active',+b.dataset.dir===d);b.disabled=busy||!!guide||pendingPlan;});
+ document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',mode===b.dataset.mode);b.setAttribute('aria-selected',String(mode===b.dataset.mode));b.disabled=busy||pendingPlan;});
+ ['scrambleBtn','resetBtn','paintBtn'].forEach(id=>$(id).disabled=busy||pendingPlan);
+ $('sequenceBar').classList.toggle('hidden',!guide);
+ if(guide){
+  if(entry){$('sequenceInfo').innerHTML=`<strong>${esc(ch.name)}</strong> · turn ${entry.step+1} / ${ch.moves.length}<div class="mini-progress">${ch.moves.map((_,i)=>`<span class="${i<entry.step?'done':i===entry.step?'now':''}"></span>`).join('')}</div>`;}
+  else $('sequenceInfo').innerHTML='<strong>Complete.</strong> Compare the result to the goal before moving on.';
+  $('playActionBtn').disabled=busy||!entry;$('playAllBtn').disabled=busy||!entry;
+  $('playActionBtn').classList.toggle('hidden',playing);$('playAllBtn').classList.toggle('hidden',playing||guide.kind!=='solve');$('pauseBtn').classList.toggle('hidden',!playing);
+ }
+ $('homeCounter').textContent=`${C.homeCount(cube)} / 20 pieces home`;$('moveCounter').textContent=`${totalTurns} turn${totalTurns===1?'':'s'} made`;
+ document.querySelectorAll('[data-orbit]').forEach(b=>b.classList.toggle('active',b.dataset.orbit===orbitType));
+}
+function renderInspector(){
+ const p=P[selected],pos=P[C.pieceLocation(cube,p.id)],atHome=pos.id===p.id,correct=C.inHome(cube,p),ch=currentChunk();
+ const state=p.type==='center'?'Fixed reference':correct?'Home + correctly facing':atHome?'Right home, wrong facing':'Still traveling';
+ $('inspector').innerHTML=`<div class="eyebrow muted">Follow this piece</div><div class="piece-title"><h3>${p.type==='center'?F[p.faces[0]].colorName+' center':p.type==='edge'?'Two colors. One edge.':'Three colors. One corner.'}</h3></div><div class="piece-swatches">${p.faces.map(f=>`<span><i class="swatch" style="background:${F[f].hex}"></i>${F[f].colorName}</span>`).join('')}</div><div class="address-row"><span>Now</span><strong>${esc(address(pos))}</strong></div><div class="address-row"><span>Home</span><strong>${esc(address(p))}</strong></div><div style="margin-top:12px"><span class="status-tag ${correct?'':'warm'}">${correct?'✓':'◌'} ${state}</span></div><p class="piece-note">${p.type==='center'?'The moving rings orbit this center. Turning a face does not move its center to another face.':ch&&ch.protectedIds.includes(p.id)&&!correct?'This piece is temporarily borrowed. It is restored when the current complete action finishes.':'Its colors stay attached. The solid circles find it on the flat map; dashed outlines mark the slots where its stickers belong.'}</p>${ch?`<div class="principle">${esc(ch.why)}</div>`:'<button class="quiet small" data-action="quiz">Predict where it moves →</button>'}`;
+}
+// Projection and rendering use real 3D coordinates; the unfolded map is another view of the same 54-sticker permutation.
+function camera(v){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const x=cy*v[0]+sy*v[2],z=-sy*v[0]+cy*v[2];return [x,cp*v[1]-sp*z,sp*v[1]+cp*z];}
+function project(v){const w=camera(v),k=explode?53:66;return [230+w[0]*k,182-w[1]*k,w[2]];}
+function rotFloat(v,axis,a){const c=Math.cos(a),s=Math.sin(a);return axis===0?[v[0],c*v[1]-s*v[2],s*v[1]+c*v[2]]:axis===1?[c*v[0]+s*v[2],v[1],-s*v[0]+c*v[2]]:[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]];}
+function roundedPolygon(pts,r=.10){let d='';for(let i=0;i<pts.length;i++){const prev=pts[(i+pts.length-1)%pts.length],cur=pts[i],next=pts[(i+1)%pts.length],a=[cur[0]+(prev[0]-cur[0])*r,cur[1]+(prev[1]-cur[1])*r],b=[cur[0]+(next[0]-cur[0])*r,cur[1]+(next[1]-cur[1])*r];d+=(i?'L':'M')+a[0].toFixed(2)+','+a[1].toFixed(2)+'Q'+cur[0].toFixed(2)+','+cur[1].toFixed(2)+' '+b[0].toFixed(2)+','+b[1].toFixed(2);}return d+'Z';}
+function render3D(animation=null){
+ const faces=[],spacing=explode?1.43:1.015,m=animation?.move||nextMove(),mn=F[m[0]].n,axis=mn.findIndex(v=>v!==0),sign=mn[axis],amount=(m[1]==="'"?-1:m[1]==='2'?2:1),a=-sign*amount*Math.PI/2*(animation?.progress||0);
+ const sel=P[selected];
+ for(const p of P){
+  const affected=p.p[axis]===sign,transform=v=>animation&&affected?rotFloat(v,axis,a):v;
+  for(const f of C.FACE_ORDER){
+   const def=F[f],nn=transform(def.n),viewNormal=camera(nn);if(viewNormal[2]<.018)continue;
+   const center=C.add(C.scale(p.p,spacing),C.scale(def.n,.485));
+   const corners=h=>[[-h,-h],[h,-h],[h,h],[-h,h]].map(([x,y])=>project(transform(C.add(C.add(center,C.scale(def.right,x)),C.scale(def.down,y)))));
+   const points=corners(.478),depth=points.reduce((sum,v)=>sum+v[2],0)/4;
+   const slot=C.slotMap.get(C.key(p.p)+'|'+C.key(def.n));
+   let content=`<path d="${roundedPolygon(points,.07)}" fill="#233b38" stroke="#132c29" stroke-width=".5"/>`;
+   if(slot!==undefined){
+    const color=C.faceletColor(cube,slot),identity=S[cube[slot]].piece,selectedHere=identity===selected,home=sel.slots.includes(slot),spoints=corners(.407),d=roundedPolygon(spoints,.12),c=project(transform(center));
+    content+=`<path class="sticker" data-slot="${slot}" d="${d}" fill="${F[color].hex}" stroke="${selectedHere?'#163e3b':'#122f2a'}" stroke-width="${selectedHere?'2.5':'.5'}"><title>${esc(F[color].colorName+' sticker · '+nameList(P[identity])+' '+P[identity].type)}</title></path>`;
+    const shade=Math.max(0,.15*(1-viewNormal[2]));content+=`<path d="${d}" fill="#102e25" opacity="${shade.toFixed(3)}" pointer-events="none"/>`;
+    if(selectedHere)content+=`<path d="${roundedPolygon(corners(.367),.12)}" fill="none" stroke="#fffefa" stroke-width="2.2" pointer-events="none"/>`;
+    if(home&&!selectedHere)content+=`<path d="${roundedPolygon(corners(.356),.10)}" fill="none" stroke="#234c3e" stroke-width="1.8" stroke-dasharray="4 3" opacity=".8" pointer-events="none"/>`;
+    if(labels){const textColor=['D','U','L'].includes(color)?'#253e39':'#102c29';content+=`<text x="${c[0]}" y="${c[1]+4}" text-anchor="middle" font-size="11" font-weight="750" fill="${textColor}" pointer-events="none">${F[color].letter}</text>`;}
+    if(p.type==='center')content+=`<circle cx="${c[0]}" cy="${c[1]}" r="${labels?0:2.7}" fill="#183e35" opacity=".35" pointer-events="none"/>`;
+   }
+   faces.push({depth,content});
+  }
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ let html='<defs><radialGradient id="floorGrad"><stop stop-color="#8c9f82" stop-opacity=".18"/><stop offset="1" stop-color="#8c9f82" stop-opacity="0"/></radialGradient><marker id="cubeArrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#805c35"/></marker></defs><ellipse cx="230" cy="319" rx="151" ry="27" fill="url(#floorGrad)"/>';
+ html+=faces.map(f=>f.content).join('');
+ // The direction arc is attached to the selected face, rather than the camera.
+ if(!animation&&paths&&!(guide&&!currentEntry())&&camera(mn)[2]>.1){
+  const def=F[m[0]],clock=amount<0?-1:1,start=-2.25,sweep=(amount===2?Math.PI:Math.PI*.82)*clock,pts=[];
+  for(let j=0;j<=30;j++){const t=start+sweep*j/30;pts.push(project(C.add(C.add(C.scale(def.n,1.61),C.scale(def.right,1.25*Math.cos(t))),C.scale(def.down,1.25*Math.sin(t)))));}
+  html+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#805c35" stroke-width="2.2" stroke-linecap="round" marker-end="url(#cubeArrow)" opacity=".8" pointer-events="none"/>`;
+ }
+ $('cubeSvg').innerHTML=html;
+}
+const netOrigins={U:[174,38],L:[30,192],F:[174,192],R:[318,192],B:[462,192],D:[174,346]};
+const cell=34,step=36;
+function netXY(i){const s=S[i],o=netOrigins[s.face];return [o[0]+s.col*step,o[1]+s.row*step];}
+function netCenter(i){const p=netXY(i);return [p[0]+cell/2,p[1]+cell/2];}
+function curve(a,b,k=0){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,offset=Math.min(75,l*.23)*(k%2?1:-1),mid=[(a[0]+b[0])/2-dy/l*offset,(a[1]+b[1])/2+dx/l*offset];return `M${a[0]},${a[1]} Q${mid[0]},${mid[1]} ${b[0]},${b[1]}`;}
+function renderNet(){
+ const m=nextMove(),perm=C.PERMS[m],sel=P[selected],drawPaths=paths&&!(guide&&!currentEntry());
+ let html='<defs><marker id="netArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a36132"/></marker></defs>';
+ for(const f of C.FACE_ORDER){const [x,y]=netOrigins[f];html+=`<text x="${x+53}" y="${y-12}" text-anchor="middle" font-size="12" font-weight="700" fill="#5d756b">${esc(F[f].name.toUpperCase())} · ${esc(F[f].colorName.toUpperCase())}</text><rect x="${x-4}" y="${y-4}" width="114" height="114" rx="7" fill="#203a35" stroke="${m[0]===f?'#789d7a':'#203a35'}" stroke-width="${m[0]===f?'2':'1'}"/>`;}
+ for(const s of S){
+  const [x,y]=netXY(s.index),color=C.faceletColor(cube,s.index),identity=S[cube[s.index]].piece,selectedHere=identity===selected,home=sel.slots.includes(s.index),p=P[s.piece];
+  const label=F[color].colorName+' sticker; '+nameList(P[identity])+' '+P[identity].type+' at '+address(p);
+  html+=`<g class="tile" data-slot="${s.index}" tabindex="0" role="button" aria-label="${esc(label)}"><rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${F[color].hex}"/><title>${esc(label)}</title>`;
+  if(labels)html+=`<text x="${x+17}" y="${y+21}" text-anchor="middle" font-size="12" font-weight="700" fill="#193e34" pointer-events="none">${F[color].letter}</text>`;
+  else if(p.type==='center')html+=`<circle cx="${x+17}" cy="${y+17}" r="3.2" fill="#16392e" opacity=".36"/>`;
+  if(home&&!selectedHere)html+=`<rect x="${x+4}" y="${y+4}" width="26" height="26" rx="3" fill="none" stroke="#174d3f" stroke-width="1.8" stroke-dasharray="3 2"/>`;
+  if(selectedHere)html+=`<circle cx="${x+17}" cy="${y+17}" r="13.5" stroke="#fffef7" stroke-width="4.5" fill="none"/><circle cx="${x+17}" cy="${y+17}" r="13.5" stroke="#203f37" stroke-width="2.2" fill="none"/>`;
+  html+='</g>';
+ }
+ if(drawPaths){
+  // Rings in the turned face show the two four-position cycles.
+  const [fx,fy]=netOrigins[m[0]],cx=fx+53,cy=fy+53,clock=m[1]==="'"?-1:1;
+  for(const radius of [36,50.9]){
+   const start=-Math.PI/2,end=start+clock*(m[1]==='2'?Math.PI:Math.PI/2),startP=[cx+radius*Math.cos(start),cy+radius*Math.sin(start)],endP=[cx+radius*Math.cos(end),cy+radius*Math.sin(end)];
+   html+=`<path d="M${startP} A${radius},${radius} 0 0 ${clock>0?1:0} ${endP}" fill="none" stroke="#855b33" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#netArrow)" opacity=".65" pointer-events="none"/>`;
+  }
+  sel.slots.forEach((home,j)=>{
+   const from=cube.indexOf(home),to=perm[from];if(from===to)return;const a=netCenter(from),b=netCenter(to),d=curve(a,b,j),id='trail'+j;
+   html+=`<path id="${id}" d="${d}" fill="none" stroke="#fffefa" stroke-width="4.5" opacity=".85" pointer-events="none"/><path d="${d}" fill="none" stroke="#a36132" stroke-width="1.9" stroke-dasharray="4 3" marker-end="url(#netArrow)" pointer-events="none"/><circle cx="${b[0]}" cy="${b[1]}" r="8" fill="none" stroke="#a36132" stroke-width="1.5" stroke-dasharray="2 2" pointer-events="none"/>`;
+   if(!reducedMotion)html+=`<circle r="2.8" fill="#a36132" pointer-events="none"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`;
+  });
+ }
+ html+='<text x="411" y="404" text-anchor="middle" font-size="11" fill="#7c8a80"><tspan x="411">Circles link stickers on one piece.</tspan><tspan x="411" dy="16">Dashed arrows cross the unfolded seams.</tspan><tspan x="411" dy="16">The physical piece stays connected.</tspan></text>';
+ $('netSvg').innerHTML=html;
+}
+function renderOrbit(){
+ const m=nextMove(),base=C.cyclePositions(m[0],orbitType)[0]||[],amount=m[1]==="'"?-1:m[1]==='2'?2:1,cx=118,cy=90,r=58;
+ const nodes=base.map((id,i)=>({id,x:cx+r*Math.cos(-Math.PI/2+i*Math.PI/2),y:cy+r*Math.sin(-Math.PI/2+i*Math.PI/2)}));
+ let html='<defs><marker id="orbitArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#5d7c69"/></marker></defs>';
+ html+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#dce4d7" stroke-width="1.5"/>`;
+ for(let i=0;i<4;i++){
+  const from=nodes[i],dest=(i+amount+4)%4,to=nodes[dest];if(!from||!to)continue;
+  if(Math.abs(amount)===2){const a=[from.x+(cx-from.x)*.24,from.y+(cy-from.y)*.24],b=[to.x+(cx-to.x)*.24,to.y+(cy-to.y)*.24];html+=`<path d="${curve(a,b,i)}" fill="none" stroke="#87a18a" stroke-width="1.5" marker-end="url(#orbitArrow)" opacity=".7"/>`;}
+  else{
+   const angle=-Math.PI/2+i*Math.PI/2,dir=Math.sign(amount),start=angle+dir*.30,end=angle+dir*(Math.PI/2-.36),a=[cx+r*Math.cos(start),cy+r*Math.sin(start)],b=[cx+r*Math.cos(end),cy+r*Math.sin(end)];
+   html+=`<path d="M${a} A${r},${r} 0 0 ${dir>0?1:0} ${b}" fill="none" stroke="#6e9177" stroke-width="2" marker-end="url(#orbitArrow)"/>`;
+  }
+ }
+ const centerPiece=homePiece('center',[m[0]]);html+=`<circle cx="${cx}" cy="${cy}" r="16" fill="${F[m[0]].hex}" stroke="#b9cbb8"/><text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#234037">FIXED</text>`;
+ nodes.forEach((n,i)=>{
+  const loc=P[n.id],piece=C.pieceAt(cube,loc.slots[0]),sel=piece.id===selected;
+  html+=`<g data-piece="${piece.id}" role="button" tabindex="0" aria-label="Follow ${esc(nameList(piece))} ${orbitType}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="18" fill="#fffefa" stroke="${sel?'#174f41':'#d5dfce'}" stroke-width="${sel?2.5:1.2}"/>`;
+  piece.faces.forEach((f,j)=>{const w=orbitType==='edge'?10:8,total=piece.faces.length*w;html+=`<rect x="${n.x-total/2+j*w+.8}" y="${n.y-6}" width="${w-1.6}" height="12" rx="2" fill="${F[f].hex}" stroke="#0002" stroke-width=".5"/>`;});
+  const lx=n.x+(i===1?23:i===3?-23:0),ly=n.y+(i===0?-24:i===2?30:4),anchor=i===1?'start':i===3?'end':'middle';
+  html+=`<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="8" fill="#657f70">${loc.faces.map(f=>F[f].name.toLowerCase()).join(' · ')}</text></g>`;
+ });
+ const desc=orbitType==='edge'?'2 stickers on each piece':'3 stickers on each piece';
+ html+=`<text x="249" y="49" font-size="12" font-weight="700" fill="#244739">${orbitType==='edge'?'Four edges':'Four corners'} move</text><text x="249" y="70" font-size="10" fill="#6b8073">${desc}</text><text x="249" y="97" font-size="10" fill="#456957">${Math.abs(amount)===2?'A half-turn skips one position.':'Follow the arrows to the next slot.'}</text><text x="249" y="118" font-size="10" fill="#6b8073">Colors travel as a connected set.</text><text x="249" y="145" font-size="9" font-weight="700" fill="#7c927e">${F[m[0]].colorName.toUpperCase()}-CENTER FACE · ${Math.abs(amount)===2?'180°':'90°'}</text>`;
+ $('orbitSvg').innerHTML=html;$('orbitTitle').textContent=Math.abs(amount)===2?'A half-turn. Opposite pairs.':'One turn. Two loops.';
+ $('orbitNote').textContent=Math.abs(amount)===2?'A half-turn exchanges opposite positions: two pairs of edges and two pairs of corners. Each piece keeps all of its stickers.':'A quarter-turn cycles four edges and four corners. Switch between their loops; neither piece type becomes the other.';
+}
+function renderAll(){renderSidebar();renderControls();renderInspector();render3D();renderNet();renderOrbit();}
+function animateMove(move,previewOnly=false){
+ if(busy)return Promise.resolve(false);busy=true;renderControls();const original=cube.slice(),entry=currentEntry(),oldIndex=guide?.index??null,version=guide?.version??null;
+ const slow=$('slowToggle').checked,normal=reducedMotion?1:slow?760:300,duration=previewOnly?(reducedMotion?400:1550):normal;
+ return new Promise(resolve=>{
+  const start=performance.now();
+  function frame(now){const raw=Math.min(1,(now-start)/duration);let t=raw;
+   if(previewOnly)t=raw<.43?raw/.43:raw<.62?1:(1-raw)/.38;
+   const smooth=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;render3D({move,progress:smooth});
+   if(raw<1){requestAnimationFrame(frame);return;}
+   if(!previewOnly){
+    cube=C.apply(cube,move);totalTurns++;
+    if(entry&&entry.move===move){guide.index++;if(!currentEntry()||currentEntry().chunk!==entry.chunk)selectForChunk();}
+    history.push({before:original,after:cube.slice(),move,indexBefore:oldIndex,indexAfter:guide?.index??null,version});redo=[];
+    if(guide&&guide.index===guide.flat.length){playing=false;if(guide.kind==='lesson')completed.add(lesson);$('liveRegion').textContent=guide.kind==='solve'?'Cube solved. Every movable piece is home and correctly oriented.':'Example complete. Notice which pieces changed and which returned.';}
+    else $('liveRegion').textContent=C.humanMove(move).text+` ${C.homeCount(cube)} of 20 pieces are home.`;
+   }
+   busy=false;renderAll();resolve(true);
+  }requestAnimationFrame(frame);
+ });
+}
+async function nextTurn(){if(busy||pendingPlan||guide&&!currentEntry())return;await animateMove(nextMove(),false);}
+function preview(){if(busy||pendingPlan||guide&&!currentEntry())return;toast('Preview only. The cube will return to its current state.');return animateMove(nextMove(),true);}
+async function undo(){
+ if(busy||!history.length||pendingPlan)return;stopPlaying();const h=history.pop();redo.push(h);cube=h.before.slice();totalTurns=Math.max(0,totalTurns-1);
+ if(guide&&guide.version===h.version)guide.index=h.indexBefore;quiz=null;renderAll();
+}
+async function redoTurn(){
+ if(busy||!redo.length||pendingPlan)return;stopPlaying();const h=redo.pop();history.push(h);cube=h.after.slice();totalTurns++;
+ if(guide&&guide.version===h.version)guide.index=h.indexAfter;renderAll();
+}
+async function playGuide(all=false){
+ if(busy||!guide||!currentEntry()||pendingPlan)return;playing=true;const version=guide.version,chunk=currentEntry().chunk;renderControls();
+ while(playing&&guide&&guide.version===version&&currentEntry()&&(all||currentEntry().chunk===chunk)){
+  await nextTurn();if(!playing)break;await new Promise(r=>setTimeout(r,$('slowToggle').checked?270:65));
+ }
+ playing=false;renderAll();
+ if(guide&&currentEntry()&&guide.version===version&&!all)toast('Action complete. Check what returned, then continue when the effect makes sense.');
+}
+function startQuiz(){
+ if(busy||pendingPlan)return;if(guide&&!currentEntry()){clearGuide();mode='explore';}
+ if(P[selected].type==='center'){selected=homePiece('edge',['U','F']).id;}
+ let m=nextMove(),from=cube.indexOf(P[selected].slots[0]);
+ if(C.PERMS[m][from]===from){
+  if(guide){const n=F[m[0]].n,axis=n.findIndex(v=>v!==0);const pos=P.find(p=>p.type==='edge'&&p.p[axis]===n[axis]);selected=C.pieceAt(cube,pos.slots[0]).id;from=cube.indexOf(P[selected].slots[0]);}
+  else {selectedFace=S[from].face;m=nextMove();}
+ }
+ const answer=S[C.PERMS[m][from]].piece,now=S[from].piece,options=[answer];if(now!==answer)options.push(now);
+ const alternatives=P.filter(p=>p.type===P[selected].type&&!options.includes(p.id));options.push(alternatives[Math.floor(Math.random()*alternatives.length)].id);options.sort(()=>Math.random()-.5);
+ quiz={piece:selected,move:m,answer,options,feedback:''};renderAll();
+}
+function answerQuiz(id){if(!quiz)return;quiz.feedback=id===quiz.answer?'Yes. All its stickers arrive at that position together. Now make the turn and check.':'Not that position. Follow the arrow from the current slot, keeping the piece’s stickers together.';if(id===quiz.answer&&mode==='learn')completed.add(lesson);renderSidebar();}
+function openModal(html){
+ modalPreviousFocus=document.activeElement;stopPlaying();$('modalRoot').innerHTML=`<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">${html}</section></div>`;document.body.style.overflow='hidden';document.body.classList.add('modal-open');setTimeout(()=>$('modalRoot').querySelector('button')?.focus(),0);
+}
+function closeModal(){ $('modalRoot').innerHTML='';document.body.style.overflow='';document.body.classList.remove('modal-open');paintColors=null;modalPreviousFocus?.focus();renderControls();}
+function openAbout(){
+ openModal(`<div class="modal-header"><div><div class="eyebrow muted">Cube Paths / Field guide</div><h2 id="modalTitle">Understand first. Turn second.</h2></div><button class="close" data-close aria-label="Close help">×</button></div><p>Use the lessons to discover the mechanics, Explore to test your own predictions, and Solve for a complete goal-directed route from any valid cube state. This is a working, self-contained prototype, not a static illustration.</p><div class="about-grid"><section><h3>Three linked views</h3><p><strong>Space view:</strong> drag to look around; separate the pieces to see how stickers connect.<br><strong>Unfolded view:</strong> solid circles identify the same piece across faces. Dashed squares show its home. Arrows predict its next move.<br><strong>Movement circles:</strong> see the position cycles for edges or corners.</p></section><section><h3>A consistent frame of reference</h3><p>Faces are named by their center colors. “Clockwise” means looking straight at the face you are turning, not looking at the whole cube from the current camera angle. Dragging changes your viewpoint only; it does not turn a layer.</p></section><section><h3>No algorithms to memorize</h3><p>Solving still requires structured sequences. This tool keeps those sequences visible and teaches destinations, working space, and restoration instead of asking you to memorize letter strings. Completing a guided solve is not proof that you can yet solve unaided. Repeat examples, predict effects, then test yourself in Explore.</p></section><section><h3>How the solve coach works</h3><p>The custom planner connects the white cross, inserts bottom corners and middle edges, separates facing from position in the last layer, then finishes with small cycles. It is optimized for teachable goals, not speed or the fewest turns. Protected pieces return at the end of each whole action, not necessarily after each turn.</p></section><section><h3>Controls</h3><p><kbd>Space</kbd> makes the next turn. <kbd>←</kbd> undoes; <kbd>→</kbd> redoes. Preview is temporary. Play action stops at a meaningful boundary. Play route continues through a full solve. Pause stops after the current turn. Turn on color letters to label stickers.</p></section><section><h3>Method & sources</h3><p>The layered goal sequence can be compared with <a href="https://www.rubiks.com/solution-guides" target="_blank" rel="noopener noreferrer">the official Rubik’s solution guide</a>. The round-trip lesson illustrates the commutator idea described by <a href="https://www.ryanheise.com/cube/commutators.html" target="_blank" rel="noopener noreferrer">Ryan Heise</a>; his <a href="https://www.ryanheise.com/cube/heise_method.html" target="_blank" rel="noopener noreferrer">full method</a> is a separate, deeper approach. This app does not claim to implement the Heise method.</p></section></div><p><strong>Privacy and portability.</strong> All cube state, validation, rendering, and planning stay in this browser. There are no accounts, trackers, external scripts, or network requests needed to use the app. The links above are optional external references. Source code and documentation are included in the companion ZIP.</p><div class="modal-actions"><button class="primary" data-close>Back to the cube</button></div>`);
+}
+function openPaint(){
+ if(busy||pendingPlan)return;paintColors=cube.map(i=>S[i].face);paintColor='F';
+ openModal(`<div class="modal-header"><div><div class="eyebrow muted">Bring your physical cube</div><h2 id="modalTitle">Match your cube, one sticker at a time.</h2></div><button class="close" data-close aria-label="Close cube entry">×</button></div><p>Hold yellow above, white below, and green in front. Read every face as viewed directly from outside the cube, using the unfolded layout below. Choose a color, then paint its stickers. The centers stay fixed.</p><label class="toggle" style="font-size:11px"><input type="checkbox" id="swapSides" ${F.R.colorName==='Orange'?'checked':''}> My right-side center is orange rather than red</label><div class="paint-layout"><div class="paint-net" id="paintNet"></div><div class="palette" id="paintPalette"></div></div><p style="font-size:11px;margin-top:0">Top face: its bottom row touches the front. Bottom face: its top row touches the front. Back face: its left edge touches the right face. Do not reorient the cube’s centers while recording colors.</p><div id="paintError" class="paint-error hidden" role="alert"></div><div class="modal-actions"><button id="paintReset">Start with solved colors</button><button class="primary" id="paintApply">Check cube & build guide →</button></div>`);
+ renderPaint();
+}
+function renderPaint(){
+ if(!paintColors||!$('paintNet'))return;
+ const locations={U:[2,1],L:[1,2],F:[2,2],R:[3,2],B:[4,2],D:[2,3]};
+ $('paintNet').innerHTML=C.FACE_ORDER.map(f=>`<div class="paint-face" style="grid-column:${locations[f][0]};grid-row:${locations[f][1]}"><div class="paint-label">${F[f].name} · ${F[f].colorName}</div><div class="paint-grid">${S.filter(s=>s.face===f).map(s=>{const center=s.row===1&&s.col===1,color=paintColors[s.index];return `<button class="paint-tile" data-paint="${s.index}" ${center?'disabled':''} style="background:${F[color].hex};color:#153c32" aria-label="${F[f].name} row ${s.row+1} column ${s.col+1}: ${F[color].colorName}${center?', fixed center':''}">${center?'•':F[color].letter}</button>`;}).join('')}</div></div>`).join('');
+ $('paintPalette').innerHTML=C.FACE_ORDER.map(f=>{const count=paintColors.filter(x=>x===f).length;return `<button data-color="${f}" class="${paintColor===f?'active':''}" aria-pressed="${paintColor===f}"><i class="swatch" style="background:${F[f].hex};width:17px;height:17px"></i>${F[f].colorName}<span class="count" style="color:${count===9?'#236a50':'#a35e30'}">${count}/9</span></button>`;}).join('');
+}
+function applyPaint(){
+ if(!paintColors)return;const valid=C.validateColors(paintColors);
+ if(!valid.ok){$('paintError').textContent=valid.error;$('paintError').classList.remove('hidden');return;}
+ cube=valid.state.slice();clearGuide();resetHistory();mode='solve';closeModal();renderAll();startSolve();
+}
+// All input paths share the same state and are guarded against overlapping animations.
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');
+ if(t?.disabled)return;
+ if(t?.dataset.mode)setMode(t.dataset.mode);
+ if(t?.dataset.lesson!==undefined)loadLesson(+t.dataset.lesson);
+ if(t?.dataset.face){selectedFace=t.dataset.face;quiz=null;renderAll();}
+ if(t?.dataset.dir){direction=+t.dataset.dir;quiz=null;renderAll();}
+ if(t?.dataset.orbit){orbitType=t.dataset.orbit;renderControls();renderOrbit();}
+ if(t?.dataset.camera){
+  if(t.dataset.camera==='front'){yaw=0;pitch=0;}
+  else if(t.dataset.camera==='top'){yaw=0;pitch=Math.PI/2;}
+  else{yaw=0;pitch=-Math.PI/2;}render3D();
+ }
+ if(t?.dataset.action){
+  const a=t.dataset.action;
+  if(a==='lesson')lessonAction();else if(a==='nextLesson'){completed.add(lesson);loadLesson(Math.min(lesson+1,lessons.length-1));}
+  else if(a==='quiz')startQuiz();else if(a==='solve')startSolve();else if(a==='newScramble'){scramble();startSolve();}
+ }
+ if(t?.dataset.answer!==undefined)answerQuiz(+t.dataset.answer);
+ if(t?.hasAttribute('data-close'))closeModal();
+ if(t?.dataset.paint!==undefined&&paintColors){paintColors[+t.dataset.paint]=paintColor;$('paintError').classList.add('hidden');renderPaint();}
+ if(t?.dataset.color){paintColor=t.dataset.color;renderPaint();}
+ if(t?.id==='paintReset'){paintColors=C.SOLVED.map(i=>S[i].face);renderPaint();$('paintError').classList.add('hidden');}
+ if(t?.id==='paintApply')applyPaint();
+});
+$('scrambleBtn').addEventListener('click',scramble);
+$('resetBtn').addEventListener('click',()=>{if(busy||pendingPlan)return;clearGuide();cube=C.SOLVED.slice();resetHistory();mode='explore';renderAll();});
+$('paintBtn').addEventListener('click',openPaint);$('aboutBtn').addEventListener('click',openAbout);$('sourcesBtn').addEventListener('click',openAbout);
+$('quickNext').addEventListener('click',nextTurn);$('quickPreview').addEventListener('click',preview);$('quickUndo').addEventListener('click',undo);
+$('nextMoveBtn').addEventListener('click',nextTurn);$('previewBtn').addEventListener('click',preview);$('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redoTurn);
+$('playActionBtn').addEventListener('click',()=>playGuide(false));$('playAllBtn').addEventListener('click',()=>playGuide(true));$('pauseBtn').addEventListener('click',()=>{stopPlaying();renderControls();});
+$('homeCameraBtn').addEventListener('click',()=>{yaw=-.62;pitch=.47;render3D();});
+$('explodeToggle').addEventListener('change',e=>{explode=e.target.checked;render3D();});
+$('pathsToggle').addEventListener('change',e=>{paths=e.target.checked;render3D();renderNet();});
+$('labelsToggle').addEventListener('change',e=>{labels=e.target.checked;render3D();renderNet();});
+document.addEventListener('change',e=>{
+ if(e.target.id==='swapSides'){
+  const swapped=e.target.checked;
+  Object.assign(F.R,swapped?{colorName:'Orange',hex:'#eea14b',letter:'O'}:{colorName:'Red',hex:'#e76b61',letter:'R'});
+  Object.assign(F.L,swapped?{colorName:'Red',hex:'#e76b61',letter:'R'}:{colorName:'Orange',hex:'#eea14b',letter:'O'});
+  P.forEach(p=>p.colors=p.faces.map(f=>F[f].colorName.toLowerCase()));renderPaint();renderAll();
+ }
+});
+$('modalRoot').addEventListener('click',e=>{if(e.target.classList.contains('modal-backdrop'))closeModal();});
+function selectSlot(slot){if(busy||pendingPlan)return;selected=S[cube[slot]].piece;quiz=null;renderAll();}
+$('netSvg').addEventListener('click',e=>{const t=e.target.closest('[data-slot]');if(t)selectSlot(+t.dataset.slot);});
+$('netSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('[data-slot]');if(t){e.preventDefault();e.stopPropagation();selectSlot(+t.dataset.slot);}}});
+$('orbitSvg').addEventListener('click',e=>{const t=e.target.closest('[data-piece]');if(t&&!busy){selected=+t.dataset.piece;quiz=null;renderAll();}});
+$('orbitSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('[data-piece]');if(t&&!busy){e.preventDefault();e.stopPropagation();selected=+t.dataset.piece;renderAll();}}});
+let drag=null;
+$('cubeSvg').addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false,slot:e.target.closest('[data-slot]')?.dataset.slot};$('cubeSvg').setPointerCapture(e.pointerId);});
+$('cubeSvg').addEventListener('pointermove',e=>{if(!drag||busy)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(drag.moved){yaw=drag.yaw+dx*.010;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,drag.pitch+dy*.008));render3D();}});
+$('cubeSvg').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.moved&&d.slot!==undefined)selectSlot(+d.slot);});
+$('cubeSvg').addEventListener('pointercancel',()=>{drag=null;});
+document.addEventListener('keydown',e=>{
+ if($('modalRoot').children.length){
+  if(e.key==='Escape'){e.preventDefault();closeModal();return;}
+  if(e.key==='Tab'){
+   const items=[...$('modalRoot').querySelectorAll('button:not(:disabled),a,input,select,[tabindex="0"]')].filter(x=>x.offsetParent!==null),first=items[0],last=items[items.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+  }
+  return;
+ }
+ if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;
+ if(e.code==='Space'){e.preventDefault();nextTurn();}else if(e.key==='ArrowLeft'){e.preventDefault();undo();}else if(e.key==='ArrowRight'){e.preventDefault();redoTurn();}
+});
+// A narrow testing hook exposes state without network access or production dependencies.
+window.CubePathsApp={getState:()=>cube.slice(),getGuide:()=>guide,loadLesson,startSolve,setMode,renderAll,
+ setState:s=>{if(!Array.isArray(s)||s.length!==54)throw new Error('Expected 54 sticker identities.');cube=s.slice();clearGuide();resetHistory();renderAll();},
+ selectPiece:id=>{selected=id;renderAll();},getSelected:()=>selected,isBusy:()=>busy,
+ advanceInstant:()=>{const e=currentEntry();if(!e)return false;cube=C.apply(cube,e.move);guide.index++;totalTurns++;if(!currentEntry()||currentEntry().chunk!==e.chunk)selectForChunk();renderAll();return true;}
+};
+loadLesson(0);
+})();
+</script>
+</body></html>

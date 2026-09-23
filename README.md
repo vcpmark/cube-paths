@@ -1,0 +1,30 @@
+# Cube Paths
+
+[Open Cube Paths](https://vcpmark.github.io/cube-paths/)
+
+An interactive 3×3 cube classroom built around connected pieces, destinations, movement circles, and restoration. Open the website in Safari on iPhone or any modern browser.
+
+## Start here
+
+Choose **Learn → See the movement circles → Preview**. Follow the selected piece across the 3D cube, flattened map, and circular movement paths.
+
+- **Learn:** nine guided lessons explain the relationships between pieces.
+- **Explore:** select pieces, preview turns, experiment, and undo.
+- **Solve:** goal-based guidance for a scrambled cube.
+- **Use my cube:** enter a physical cube's colors and validate its arrangement.
+
+The app keeps move sequences visible so learners can focus on destinations, side effects, and restoration without memorizing notation. Independent solving still takes practice.
+
+## Files
+
+- `index.html`: complete app, including all JavaScript and CSS. No build step or external dependencies.
+- `TEACHING-METHOD.md`: instructor-facing teaching notes.
+- `cube-paths-github-ready.zip`: source modules, build script, test scripts, and original test reports.
+
+All cube processing stays in the browser. There are no accounts, trackers, or required network requests after the page loads.
+
+## Development
+
+Extract the ZIP to work with the source modules. `source/build.py` rebuilds `cube-paths.html`; copy the resulting file to `index.html` before publishing changes. GitHub Pages serves the `main` branch's root folder.
+
+The included historical test reports cover 1,000 reproducible scramble solves and browser interactions at desktop and phone widths. These were Chromium tests; physical iPhone Safari has not been independently tested.
