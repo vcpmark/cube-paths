@@ -15,9 +15,14 @@ Choose **Learn → See the movement circles → Preview**. Follow the selected p
 
 The app keeps move sequences visible so learners can focus on destinations, side effects, and restoration without memorizing notation. Independent solving still takes practice.
 
+## On a phone
+
+The cube stays at the top of the screen while you read and turn. Lessons have **Read to me** and **Easy words** buttons. Finished lessons, the cube on screen and settings are saved on the device. Open the site in Safari, tap Share, then Add to Home Screen; after the first visit it works offline.
+
 ## Files
 
 - `index.html`: complete app, including all JavaScript and CSS. No build step or external dependencies.
+- `sw.js`, `manifest.webmanifest`, `icons/`: offline support and the Home Screen icon.
 - `TEACHING-METHOD.md`: instructor-facing teaching notes.
 - `cube-paths-github-ready.zip`: source modules, build script, test scripts, and original test reports.
 
