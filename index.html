@@ -24,7 +24,7 @@
 </head>
 <body>
 <div class="app">
-<header class="brandbar"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z M3 9.5l13 8 13-8 M16 17.5V30 M9.5 5.7l13 7.7v13 M22.5 5.7l-13 7.7v13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>CUBE <span>/</span> PATHS</div><div class="brandmeta"><span>AN INTERACTIVE CUBE CLASSROOM</span><span class="pill"><i class="dot"></i> WORKS OFFLINE</span><button class="quiet small" id="aboutBtn">How to use ↗</button></div></header>
+<header class="brandbar"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z M3 9.5l13 8 13-8 M16 17.5V30 M9.5 5.7l13 7.7v13 M22.5 5.7l-13 7.7v13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>CUBE <span>/</span> PATHS</div><div class="brandmeta"><span>AN INTERACTIVE CUBE CLASSROOM</span><span class="pill"><i class="dot"></i> WORKS OFFLINE</span><button class="small" id="gamesBtn">All games</button><button class="quiet small" id="aboutBtn">How to use ↗</button></div></header>
 <section class="hero"><div><h1>See the move.<br>Understand the cube.</h1><p>A 3×3 cube is a system of connected pieces. Learn their homes, follow their paths, and restore what you move.</p></div><div class="intro-note"><span class="eyebrow">A different way in</span><br>No strings of letters.<br>No memorization required.<br>One visible idea at a time.</div></section>
 <div class="toolbar"><nav class="mode-tabs" aria-label="Learning mode"><button data-mode="learn" class="active">01&nbsp; Learn</button><button data-mode="explore">02&nbsp; Explore</button><button data-mode="solve">03&nbsp; Solve</button></nav><div class="toolbar-actions"><button id="scrambleBtn" title="Create a new legal scramble">⤨&nbsp; Mix cube</button><button id="resetBtn">↺&nbsp; Solved cube</button><button id="paintBtn">Use my cube</button></div></div>
 <main class="layout">
@@ -47,6 +47,7 @@
 <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <div id="modalRoot"></div>
+<script src="arcade.js"></script>
 <script id="coreCode">/* Cube Paths: original geometric cube model and goal-directed teaching planner. */
 (function(root){
 'use strict';
@@ -662,6 +663,11 @@ window.CubePathsApp={getState:()=>cube.slice(),getGuide:()=>guide,loadLesson,sta
  advanceInstant:()=>{const e=currentEntry();if(!e)return false;cube=C.apply(cube,e.move);guide.index++;totalTurns++;if(!currentEntry()||currentEntry().chunk!==e.chunk)selectForChunk();renderAll();return true;}
 };
 loadLesson(0);
+// Links to the other games, math bonus and screen breaks. The page still works alone without arcade.js.
+if(window.Arcade){
+ $('gamesBtn').onclick=()=>Arcade.games();
+ Arcade.init({id:'cube',safe:()=>!busy&&!playing,pause(){stopPlaying();return false;}});
+}else $('gamesBtn').remove();
 })();
 </script>
 </body></html>
